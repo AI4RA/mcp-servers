@@ -27,7 +27,7 @@ PNXS = f"{BASE}/primaws/rest/pub/pnxs"
 VID, INST = "01ALLIANCE_UID:UID", "01ALLIANCE_UID"
 SEARCH_PAGE = f"{BASE}/discovery/search?vid={VID}"
 LIBRARY_PAGE = "https://www.lib.uidaho.edu/"
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; ai4ra-mcp/0.1; +https://github.com/ui-insight/ai4ra-mcp)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; mcp-servers/0.1; +https://github.com/AI4RA/mcp-servers)"}
 # The view's scopes, from its configuration: name here -> (tab, scope) as the endpoint wants them.
 SCOPES = {"everything": ("Everything", "DN_and_CI"), "reserves": ("CourseReserves", "CourseReserves"), "special": ("SPECAW_Slot", "SPECAW")}
 FIELDS = {"any": "any", "title": "title", "creator": "creator", "author": "creator", "subject": "sub", "isbn": "isbn", "issn": "issn"}

@@ -50,12 +50,12 @@ def mtom(envelope_bytes: bytes, attachments: list[tuple[str, bytes, str]]) -> tu
     boundary = "MIMEBoundary_" + uuid.uuid4().hex
     parts = [
         f"--{boundary}\r\nContent-Type: application/xop+xml; charset=UTF-8; type=\"text/xml\"\r\n"
-        f"Content-Transfer-Encoding: binary\r\nContent-ID: <root.message@ai4ra-mcp>\r\n\r\n".encode() + envelope_bytes
+        f"Content-Transfer-Encoding: binary\r\nContent-ID: <root.message@mcp-servers>\r\n\r\n".encode() + envelope_bytes
     ]
     for cid, data, mime in attachments:
         parts.append(f"\r\n--{boundary}\r\nContent-Type: {mime}\r\nContent-Transfer-Encoding: binary\r\nContent-ID: <{cid}>\r\n\r\n".encode() + data)
     body = b"".join(parts) + f"\r\n--{boundary}--\r\n".encode()
-    ct = f'multipart/related; type="application/xop+xml"; start="<root.message@ai4ra-mcp>"; start-info="text/xml"; boundary="{boundary}"'
+    ct = f'multipart/related; type="application/xop+xml"; start="<root.message@mcp-servers>"; start-info="text/xml"; boundary="{boundary}"'
     return body, ct
 
 

@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0",
-  "repo": "ui-insight/ai4ra-mcp",
+  "repo": "AI4RA/mcp-servers",
   "server": "ecfr",
   "note": "Skills that use the ecfr server's tools. Report-only: a skill's result is its reply, and placing it on a document is a client's. Same shape as AI4RA/prompt-library's component_catalog.json, hand-maintained.",
   "components": [

@@ -37,7 +37,7 @@ mcp = MCPServer(
 def _params(params: dict) -> dict:
     """The parameters every E-utilities or idconv call carries: identified as this project as NCBI asks, the key when
     there is one, and the contact as email only when it is one (idconv refuses a URL there; E-utilities does not mind)."""
-    p = {**params, "tool": "ai4ra-mcp"}
+    p = {**params, "tool": "mcp-servers"}
     if "@" in CONTACT and "/" not in CONTACT:
         p["email"] = CONTACT
     key = api_key(KEY_ENV)

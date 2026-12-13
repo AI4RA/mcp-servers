@@ -68,7 +68,7 @@ async def test_ask_sends_the_key_as_the_bearer_header_and_not_in_the_url(monkeyp
         h.request_key.reset(token)
     url, params, headers = calls[0]
     assert url == w.LLM and params == {"input": "450 euros in US dollars", "maxchars": 6800, "units": "metric", "assumption": "DateOrder_**Day.Month.Year--"}
-    assert headers["Authorization"] == "Bearer SECRET_APPID_1" and headers["User-Agent"].startswith("ai4ra-mcp/") and "SECRET" not in url + repr(params)
+    assert headers["Authorization"] == "Bearer SECRET_APPID_1" and headers["User-Agent"].startswith("mcp-servers/") and "SECRET" not in url + repr(params)
     assert all("SECRET" not in k for k in w._cache._d)
     assert out["result"] == "$506.39 (US dollars) (October 16, 2026)" and out["interpretation"].startswith("convert") and out["link"].startswith("https://") and out["text"] == SAMPLE.strip()
     assert out["source"] == "Wolfram|Alpha" and out["truncated"] is False and out["units"] == "metric"

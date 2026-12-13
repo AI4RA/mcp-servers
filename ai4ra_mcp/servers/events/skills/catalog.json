@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0",
-  "repo": "ui-insight/ai4ra-mcp",
+  "repo": "AI4RA/mcp-servers",
   "server": "events",
   "note": "Skills that use the events server's tools. None yet.",
   "components": []

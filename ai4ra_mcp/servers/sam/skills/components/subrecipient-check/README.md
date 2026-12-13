@@ -20,4 +20,4 @@ See [`evals/`](evals/). None yet.
 
 ## Provenance
 
-Written 2026-09-22 for ui-insight/ai4ra-mcp as the first skill of the sam server, pairing it with the fac server.
+Written 2026-09-22 for AI4RA/mcp-servers as the first skill of the sam server, pairing it with the fac server.

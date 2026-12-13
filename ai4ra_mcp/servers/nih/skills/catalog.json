@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0",
-  "repo": "ui-insight/ai4ra-mcp",
+  "repo": "AI4RA/mcp-servers",
   "server": "nih",
   "note": "Skills that use the nih server's tools. Same shape as AI4RA/prompt-library's component_catalog.json, hand-maintained.",
   "components": [

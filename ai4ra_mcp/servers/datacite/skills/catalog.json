@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0",
-  "repo": "ui-insight/ai4ra-mcp",
+  "repo": "AI4RA/mcp-servers",
   "server": "datacite",
   "note": "Skills that use the datacite server's tools. None yet.",
   "components": []

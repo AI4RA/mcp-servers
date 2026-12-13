@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0",
-  "repo": "ui-insight/ai4ra-mcp",
+  "repo": "AI4RA/mcp-servers",
   "server": "lakehouse",
   "note": "Skills that use a lakehouse server's tools. The same folder serves every configured client's server.",
   "components": [

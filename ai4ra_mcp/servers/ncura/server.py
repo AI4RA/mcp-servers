@@ -38,7 +38,7 @@ INFO = f"{SITE}/cvweb/cgi-bin/eventsdll.dll/EventInfo"
 PAGE = f"{SITE}/Education/MeetingsConferences/EventInfo.aspx"
 # The site's own iframe asks for events from yesterday on, shown on the web, 200 at most; 'year' reaches back 400 days.
 WHEN = {"upcoming": "-1", "year": "-400"}
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; ai4ra-mcp/0.1; +https://github.com/ui-insight/ai4ra-mcp)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; mcp-servers/0.1; +https://github.com/AI4RA/mcp-servers)"}
 ROWS, MAX_ROWS = 50, 200
 _cache = TTLCache()
 

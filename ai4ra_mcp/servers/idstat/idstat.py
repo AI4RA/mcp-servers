@@ -12,7 +12,7 @@ IW_FIELD_WEB_STYLE (web-style words, a quoted phrase, AND/OR) and IW_DATABASE=Id
 results a page (tested to 50). Its results page lists each matching section with the hit count and a snippet with
 the matches marked, and the section's page URL. The engine answers nothing (200, empty) to a User-Agent that does
 not begin "Mozilla/5.0", or that nests parentheses, so the search is sent as
-"Mozilla/5.0 (compatible; ai4ra-mcp/0.1; +contact)", the convention for an identified robot, which still names
+"Mozilla/5.0 (compatible; mcp-servers/0.1; +contact)", the convention for an identified robot, which still names
 the project and its contact. Later pages of a result set live under a query id the engine mints per
 search, so this server asks for the rows it wants in one batch and pages no further.
 
@@ -31,7 +31,7 @@ BASE = "https://legislature.idaho.gov/statutesrules/idstat/"
 CURRENCY = "https://legislature.idaho.gov/statutesrules/howcurrentisthislaw/"
 SEARCH = "https://legislature.search.idaho.gov/search"
 # The engine answers an empty body to any agent string not beginning Mozilla/5.0, and to one with nested parentheses.
-SEARCH_HEADERS = {"User-Agent": f"Mozilla/5.0 (compatible; ai4ra-mcp/0.1; +{CONTACT})"}
+SEARCH_HEADERS = {"User-Agent": f"Mozilla/5.0 (compatible; mcp-servers/0.1; +{CONTACT})"}
 DATABASE = "Idaho Statutes"
 _CITATION = re.compile(r"^(\d{1,2})-(\d{3,5})([A-Za-z]?)$")
 _ROW = re.compile(r"<tr>(.*?)</tr>", re.S)

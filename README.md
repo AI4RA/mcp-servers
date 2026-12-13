@@ -1,4 +1,4 @@
-# ai4ra-mcp
+# mcp-servers
 
 One repository, one process, twenty-nine MCP servers. Each server is one
 upstream and one audience, mounted at its own path and complete on its own,
@@ -194,7 +194,7 @@ carries the prefix: the demo deployment has the index at
 
 `GET /` returns `{"v": 1, "description": "...", "readme": "README.md",
 "servers": [...]}`. `description` is one paragraph for the whole: what
-ai4ra-mcp is, and first that its search is a SearXNG metasearch and not a
+mcp-servers is, and first that its search is a SearXNG metasearch and not a
 single provider's, since a model that searched the web for "MindRouter"
 found an unrelated inference gateway and drew that system (#33, 2026-10-07).
 `readme` is the relative address of this file, served as `text/markdown` at
@@ -211,7 +211,7 @@ one entry per mounted server:
   "mcp": "perdiem/mcp",
   "skills": "perdiem/skills/catalog.json",
   "skills_base": "perdiem/skills/",
-  "web": "https://github.com/ui-insight/ai4ra-mcp/blob/main/ai4ra_mcp/servers/perdiem/skills/",
+  "web": "https://github.com/AI4RA/mcp-servers/blob/main/ai4ra_mcp/servers/perdiem/skills/",
   "key": {"required": true, "hint": "Paste your api.data.gov key, free from https://api.data.gov/signup/ (DEMO_KEY works for a few calls an hour)."},
   "tools": ["gsa_perdiem_index", "gsa_perdiem_rates", "gsa_perdiem_mie_breakdown"],
   "prompts": [],
@@ -332,7 +332,7 @@ fields.
 
 ### stdio
 
-`ai4ra-mcp --stdio <name>` runs one server over stdio for a local MCP client
+`mcp-servers --stdio <name>` runs one server over stdio for a local MCP client
 (Claude Desktop, Claude Code) with no network. The bearer-token path does not
 exist there; a keyed server takes its key from the environment variable
 instead.
@@ -828,7 +828,7 @@ engine mints per search, so the server asks for the rows it wants in one
 batch and pages no further. The engine answers nothing (200, an empty body)
 to a User-Agent that does not begin `Mozilla/5.0`, and to one that nests
 parentheses, so the search alone is sent as
-`Mozilla/5.0 (compatible; ai4ra-mcp/0.1; +<AI4RA_MCP_CONTACT>)`, the
+`Mozilla/5.0 (compatible; mcp-servers/0.1; +<AI4RA_MCP_CONTACT>)`, the
 convention for an identified robot, which still names this project and its
 contact; the statute pages take the plain agent string.
 
@@ -1627,7 +1627,7 @@ at all, not that the work was unfunded); PMIDs the response does not carry
 come back as `not_found`. `pmc_id_convert` takes up to 200 PMIDs, PMCIDs
 and DOIs in any mix, converts among them (one idconv call per id type, since
 the API takes one type a call) and says which have no PMCID. Every call
-carries `tool=ai4ra-mcp` and, when `AI4RA_MCP_CONTACT` is an email address,
+carries `tool=mcp-servers` and, when `AI4RA_MCP_CONTACT` is an email address,
 `email=` that address (idconv rejects a URL there). Searches are cached an
 hour, summaries, records and conversions a day. The index tells the model that NIH
 public access (NOT-OD-25-047, effective July 1 2025) needs a PMCID for every
@@ -2547,7 +2547,7 @@ client acts on for its own skills (`hosts`, `fold`, `template`,
 `assertions`, `stages`, `from_context`, `locked`, `excel:` and `skill_`
 requirements) are not carried here: a catalog served by an institution's
 mindrouter-365-aware server may carry them, and this one never does, which
-`tests/test_guides.py` checks for every guide (ai4ra-mcp #10).
+`tests/test_guides.py` checks for every guide (mcp-servers #10).
 
 **The findings contract.** A check of a document against a source (`cfr-check`
 and `budget-cfr-check` on `ecfr`, `policy-check` and `budget-policy-check` on
@@ -2629,9 +2629,9 @@ laying the items onto a sheet is a client's skill.
 
 ```
 uv sync
-uv run ai4ra-mcp                   # every server on http://127.0.0.1:8000/<name>/mcp
-uv run ai4ra-mcp --only uidaho     # a subset (repeatable)
-uv run ai4ra-mcp --stdio ecfr      # one server over stdio, for a local MCP client
+uv run mcp-servers                   # every server on http://127.0.0.1:8000/<name>/mcp
+uv run mcp-servers --only uidaho     # a subset (repeatable)
+uv run mcp-servers --stdio ecfr      # one server over stdio, for a local MCP client
 uv run pytest                      # offline tests
 ```
 
@@ -2686,9 +2686,9 @@ services as containers, `docker compose up -d --build` at the repo root does
 the same for this one, bound to localhost with restart unless-stopped, and
 brings up SearXNG beside it (set `SEARXNG_SECRET` in a `.env` file next to
 the compose file); otherwise a systemd unit keeps the process up and SearXNG
-is yours to run. `deploy/ai4ra-mcp.user.service` runs it as a user service
+is yours to run. `deploy/mcp-servers.user.service` runs it as a user service
 with no sudo, under the account that cloned the repo (lingering enabled once
-so it survives logout); `deploy/ai4ra-mcp.service` is the system-wide form
+so it survives logout); `deploy/mcp-servers.service` is the system-wide form
 for an administrator to install. `deploy/Caddyfile` is the site block, in
 both forms: the process at the root of its own hostname, or under `/mcp/` on
 a host that serves other things. The Dockerfile is for anyone who would
@@ -2790,7 +2790,7 @@ one screen with only a URL and Advanced settings, the account does not have
 it yet, and a keyed server there needs a deployment that holds the fallback
 key. On a personal plan the header is your own key; on a Team or Enterprise
 plan it is the organization's, shared by everyone who connects.
-- **Claude Desktop or another stdio client:** `uv run ai4ra-mcp --stdio <name>`
+- **Claude Desktop or another stdio client:** `uv run mcp-servers --stdio <name>`
   as the command, with a keyed server's key in its environment variable.
 - **Anything else that speaks MCP over streamable HTTP:** the URL
   `https://<host>/<name>/mcp`, and the `Authorization: Bearer` header for a
@@ -2846,7 +2846,7 @@ plan it is the organization's, shared by everyone who connects.
   |                       | Needs the institution's own knowledge: no | Needs the institution's own knowledge: yes |
   |-----------------------|-------------------------------------------|--------------------------------------------|
   | Calls host tools: yes | 1. The base client (mindrouter-365)       | 2. The institution's mindrouter-365-aware server (Idaho's) |
-  | Calls host tools: no  | 4. ai4ra-mcp, a general server            | 3. ai4ra-mcp, the institution's server (`uidaho`, `lakehouse`) |
+  | Calls host tools: no  | 4. mcp-servers, a general server            | 3. mcp-servers, the institution's server (`uidaho`, `lakehouse`) |
 
   This repository is cells 3 and 4: tools over one upstream each, and
   guides that say what a correct result is in terms that name no client.
@@ -2891,8 +2891,8 @@ ai4ra_mcp/
     orcid/  osti/  clinicaltrials/                                   same shape, an empty catalog
 deploy/
   Caddyfile                   the site block, at a hostname's root or under /mcp/
-  ai4ra-mcp.service           a system-wide systemd unit
-  ai4ra-mcp.user.service      a user-level systemd unit, no sudo
+  mcp-servers.service           a system-wide systemd unit
+  mcp-servers.user.service      a user-level systemd unit, no sudo
   Dockerfile
   searxng/settings.yml        SearXNG for web_search
 docker-compose.yml            the process and SearXNG as two containers
@@ -2974,4 +2974,4 @@ Apache License 2.0, copyright 2026 Nathan Layman. See [LICENSE](LICENSE) for the
 
 <img src="https://github.com/user-attachments/assets/d2b43c22-84f6-4912-91dc-8b081d9e2c6f" alt="NSF Logo" width="157">
 
-ai4ra-mcp is a project of [AI4RA](https://github.com/AI4RA) at the University of Idaho, developed with support from the National Science Foundation under the GRANTED program ([NSF Award #2427549](https://www.nsf.gov/awardsearch/show-award?AWD_ID=2427549), "Crossing the Innovation Valley of Death: Democratizing Data and Artificial Intelligence for Research Administration"). Any opinions, findings, conclusions or recommendations expressed in this material are those of the author and do not necessarily reflect the views of the National Science Foundation.
+mcp-servers is a project of [AI4RA](https://github.com/AI4RA) at the University of Idaho, developed with support from the National Science Foundation under the GRANTED program ([NSF Award #2427549](https://www.nsf.gov/awardsearch/show-award?AWD_ID=2427549), "Crossing the Innovation Valley of Death: Democratizing Data and Artificial Intelligence for Research Administration"). Any opinions, findings, conclusions or recommendations expressed in this material are those of the author and do not necessarily reflect the views of the National Science Foundation.

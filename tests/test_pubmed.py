@@ -54,7 +54,7 @@ async def test_search_sends_dates_tool_and_email_then_summarises(monkeypatch):
     out = await pm.pubmed_search("AI135270[Grant Number]", from_year="2018", retmax=500)
     url, p = calls[0]
     assert url.endswith("esearch.fcgi") and p["term"] == "AI135270[Grant Number]" and p["retmax"] == 50 and p["sort"] == "pub_date"
-    assert p["datetype"] == "pdat" and p["mindate"] == "2018" and p["maxdate"] == "3000" and p["tool"] == "ai4ra-mcp"
+    assert p["datetype"] == "pdat" and p["mindate"] == "2018" and p["maxdate"] == "3000" and p["tool"] == "mcp-servers"
     assert "api_key" not in p
     assert calls[1][0].endswith("esummary.fcgi") and calls[1][1]["id"] == "35086793,37391585"
     assert out["total"] == 7 and out["returned"] == 3 and out["next_retstart"] == 3 and out["query_translation"].startswith('"AI135270"')
@@ -65,7 +65,7 @@ async def test_key_is_sent_when_set_and_email_only_when_the_contact_is_one(monke
     calls = []
     monkeypatch.setattr(pm, "get_json", fake(calls))
     monkeypatch.setenv(pm.KEY_ENV, "k123")
-    monkeypatch.setattr(pm, "CONTACT", "https://github.com/ui-insight/ai4ra-mcp")
+    monkeypatch.setattr(pm, "CONTACT", "https://github.com/AI4RA/mcp-servers")
     pm._cache._d.clear()
     await pm.pubmed_summary("37391585, 35086793")
     assert calls[0][1]["api_key"] == "k123" and calls[0][1]["id"] == "37391585,35086793" and "email" not in calls[0][1]
@@ -169,7 +169,7 @@ async def test_article_fetches_xml_with_the_shared_parameters_and_says_what_was_
     pm._cache._d.clear()
     out = await pm.pubmed_article("37391585, 35086793,1")
     url, p = calls[0]
-    assert url.endswith("efetch.fcgi") and p["db"] == "pubmed" and p["id"] == "37391585,35086793,1" and p["retmode"] == "xml" and p["tool"] == "ai4ra-mcp" and p["api_key"] == "k123"
+    assert url.endswith("efetch.fcgi") and p["db"] == "pubmed" and p["id"] == "37391585,35086793,1" and p["retmode"] == "xml" and p["tool"] == "mcp-servers" and p["api_key"] == "k123"
     assert out["requested"] == 3 and out["returned"] == 2 and out["not_found"] == ["1"] and out["articles"][0]["grants"][0]["grant_id"] == "R01 AI135270"
     assert "k123" not in repr(list(pm._cache._d.keys()))
     assert "error" in await pm.pubmed_article("x")

@@ -7,7 +7,7 @@
                         name a thing it holds (`given`)
     /README.md          this repository's README, the server's own account of itself
 
-Run every server with `ai4ra-mcp`, a subset with `--only NAME`, or one server
+Run every server with `mcp-servers`, a subset with `--only NAME`, or one server
 over stdio with `--stdio NAME` for a local MCP client.
 
 A keyed server takes the person's own key from `Authorization: Bearer <key>` on
@@ -108,7 +108,7 @@ SERVERS: dict[str, MCPServer] = {
 # to share: s2s, held back 2026-10-28.
 UNLISTED = {"s2s"}
 SERVERS_DIR = Path(__file__).parent / "servers"
-WEB = "https://github.com/ui-insight/ai4ra-mcp/blob/main/ai4ra_mcp/servers/"
+WEB = "https://github.com/AI4RA/mcp-servers/blob/main/ai4ra_mcp/servers/"
 
 # What a client's picker shows for each server, whether it wants a key of the person's own, and the institution whose own
 # stuff the server is about (`institution`, #38): Idaho's own knowledge on its three, GitHub on the server whose skills
@@ -245,7 +245,7 @@ def _transport_security() -> TransportSecuritySettings:
 README = Path(__file__).parent.parent / "README.md"
 # What the whole is, for a model reading the index for the first time; the search first, since a model that searches the web
 # for "MindRouter" finds an unrelated inference gateway and its single-provider search (#33).
-ABOUT = ("ai4ra-mcp: one process of MCP servers for research administration, each over one public upstream or one institution's own (the eCFR, grants.gov, NIH, NSF, SAM.gov, the University of Idaho's policies, class schedule and lakehouse, the person's ClickUp), with guides and skills a model follows and no client's document tools. Its web_search is a SearXNG metasearch beside the process that merges Google, Bing, DuckDuckGo, Brave, Startpage and more under strict safe search and a server-side blocklist: not a single provider's search. The whole account is README.md at this index's root.")
+ABOUT = ("mcp-servers: one process of MCP servers for research administration, each over one public upstream or one institution's own (the eCFR, grants.gov, NIH, NSF, SAM.gov, the University of Idaho's policies, class schedule and lakehouse, the person's ClickUp), with guides and skills a model follows and no client's document tools. Its web_search is a SearXNG metasearch beside the process that merges Google, Bing, DuckDuckGo, Brave, Startpage and more under strict safe search and a server-side blocklist: not a single provider's search. The whole account is README.md at this index's root.")
 
 
 def build_app(only: list[str] | None = None) -> Starlette:
@@ -298,7 +298,7 @@ def build_app(only: list[str] | None = None) -> Starlette:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="ai4ra-mcp", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(prog="mcp-servers", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--host", default=os.environ.get("AI4RA_MCP_HOST", "127.0.0.1"))
     parser.add_argument("--port", type=int, default=int(os.environ.get("AI4RA_MCP_PORT", "8000")))
     parser.add_argument("--only", action="append", metavar="NAME", help="mount only this server (repeatable)")

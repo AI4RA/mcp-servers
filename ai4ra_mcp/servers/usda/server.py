@@ -28,7 +28,7 @@ DATA = Path(__file__).parent / "data"
 PIECE = 6000   # characters of one section per call; the largest section (3.0 of the Federal Awards terms) is 8,192
 APHIS_PAGE = "https://www.aphis.usda.gov/organization/business-services/asc/terms-conditions"
 # The stored PDFs as this repository publishes them: a download of the copy exactly as saved, beside the publisher's link.
-COPY_BASE = "https://github.com/ui-insight/ai4ra-mcp/raw/main/ai4ra_mcp/servers/usda/data/pdf/"
+COPY_BASE = "https://github.com/AI4RA/mcp-servers/raw/main/ai4ra_mcp/servers/usda/data/pdf/"
 USDA_PAGE = "https://www.usda.gov/about-usda/general-information/staff-offices/office-chief-financial-officer/federal-financial-assistance-policy/usda-general-terms-and-conditions"
 
 MANIFEST = json.loads((DATA / "manifest.json").read_text(encoding="utf-8"))

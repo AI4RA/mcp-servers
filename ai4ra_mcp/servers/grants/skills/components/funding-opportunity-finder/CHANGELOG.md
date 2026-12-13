@@ -12,4 +12,4 @@ All notable changes to this component. Versions follow semver: MAJOR for output-
 
 ## [0.2.0] — 2026-09-22
 
-- Moved to ui-insight/ai4ra-mcp as a skill of the grants server. An opportunity's record now comes from `grants_gov_opportunity` by id; `fetch_document` on the ai4ra server reads attachments.
+- Moved to AI4RA/mcp-servers as a skill of the grants server. An opportunity's record now comes from `grants_gov_opportunity` by id; `fetch_document` on the ai4ra server reads attachments.

@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0",
-  "repo": "ui-insight/ai4ra-mcp",
+  "repo": "AI4RA/mcp-servers",
   "server": "clickup",
   "note": "Skills that use the clickup server's tools. None yet; the skill that files a piece of mail into a project comes here.",
   "components": []

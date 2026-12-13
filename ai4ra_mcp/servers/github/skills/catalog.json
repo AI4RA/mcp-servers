@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0",
-  "repo": "ui-insight/ai4ra-mcp",
+  "repo": "AI4RA/mcp-servers",
   "server": "github",
   "note": "Two skills for a GitHub repository through GitHub's own MCP server, whose tools they name in requires (code-change opens a pull request; actions-check looks at the runs). This server has no tools of its own beyond github_guide. Same shape as AI4RA/prompt-library's component_catalog.json, hand-maintained. No component names a client.",
   "components": [

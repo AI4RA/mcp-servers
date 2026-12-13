@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "ai4ra-mcp"
+title: "mcp-servers"
 type: software
 date-released: 2026-10-12
 license: Apache-2.0
-repository-code: "https://github.com/ui-insight/ai4ra-mcp"
+repository-code: "https://github.com/AI4RA/mcp-servers"
 authors:
   - family-names: Layman
     given-names: Nathan

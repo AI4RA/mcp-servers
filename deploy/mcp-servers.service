@@ -1,23 +1,23 @@
-# systemd unit for ai4ra-mcp. Install:
-#   sudo cp deploy/ai4ra-mcp.service /etc/systemd/system/
-#   sudo systemctl daemon-reload && sudo systemctl enable --now ai4ra-mcp
+# systemd unit for mcp-servers. Install:
+#   sudo cp deploy/mcp-servers.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now mcp-servers
 # Or, without sudo, as a user unit under ~/.config/systemd/user/ with
 # `loginctl enable-linger` so it survives logout.
 
 [Unit]
-Description=ai4ra-mcp: the federal, scholarly, screening and University of Idaho MCP servers and the AI4RA skills, one process
+Description=mcp-servers: the federal, scholarly, screening and University of Idaho MCP servers and the AI4RA skills, one process
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=simple
-WorkingDirectory=/srv/ai4ra-mcp
+WorkingDirectory=/srv/mcp-servers
 Environment=AI4RA_MCP_HOST=127.0.0.1
 Environment=AI4RA_MCP_PORT=8000
 Environment=AI4RA_MCP_CONTACT=osp@uidaho.edu
 Environment=AI4RA_MCP_S2S_WRITES=1
 Environment=AI4RA_MCP_CLICKUP_WRITES=1
-ExecStart=/srv/ai4ra-mcp/.venv/bin/ai4ra-mcp
+ExecStart=/srv/mcp-servers/.venv/bin/mcp-servers
 Restart=on-failure
 RestartSec=5
 

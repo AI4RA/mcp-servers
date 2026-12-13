@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0",
-  "repo": "ui-insight/ai4ra-mcp",
+  "repo": "AI4RA/mcp-servers",
   "server": "ai4ra",
   "note": "Research-administration guides and prompts, no client named: the proposal guides (an RFA record, a narrative, a work plan, a budget outline, the NSF budget form), the compliance-concerns vocabulary, and the cost-allowability and budget-justification prompts copied from AI4RA/prompt-library at a pinned commit (each entry's source says which). The ai4ra_guide tool serves them. Same shape as AI4RA/prompt-library's component_catalog.json, hand-maintained.",
   "components": [

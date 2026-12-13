@@ -1,5 +1,5 @@
 [project]
-name = "ai4ra-mcp"
+name = "mcp-servers"
 version = "0.1.0"
 description = "One process, several MCP servers: the federal, scholarly and screening upstreams a research administrator reads, University of Idaho guidance, and the AI4RA skills."
 license = {text = "Apache-2.0"}
@@ -23,7 +23,7 @@ dependencies = [
 ]
 
 [project.scripts]
-ai4ra-mcp = "ai4ra_mcp.app:main"
+mcp-servers = "ai4ra_mcp.app:main"
 
 [dependency-groups]
 dev = ["pytest", "pytest-asyncio"]

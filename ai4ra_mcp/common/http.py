@@ -16,8 +16,8 @@ import time
 from contextvars import ContextVar
 from typing import Any, Awaitable, Callable
 
-CONTACT = os.environ.get("AI4RA_MCP_CONTACT", "https://github.com/ui-insight/ai4ra-mcp")
-USER_AGENT = f"ai4ra-mcp/0.1 (+{CONTACT})"
+CONTACT = os.environ.get("AI4RA_MCP_CONTACT", "https://github.com/AI4RA/mcp-servers")
+USER_AGENT = f"mcp-servers/0.1 (+{CONTACT})"
 HEADERS = {"User-Agent": USER_AGENT}
 
 HOUR = 3600

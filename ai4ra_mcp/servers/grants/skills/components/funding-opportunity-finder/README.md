@@ -20,4 +20,4 @@ See [`evals/`](evals/). None yet. Live grants.gov results change daily, so cases
 
 ## Provenance
 
-Authored 2026-09-14 for the MindRouter Office add-in as the front end of the pre-award chain: find the announcement, read it, then build the budget with `narrative-to-budget-worksheet`. Moved to ui-insight/ai4ra-mcp 2026-09-22 as a skill of the grants server.
+Authored 2026-09-14 for the MindRouter Office add-in as the front end of the pre-award chain: find the announcement, read it, then build the budget with `narrative-to-budget-worksheet`. Moved to AI4RA/mcp-servers 2026-09-22 as a skill of the grants server.

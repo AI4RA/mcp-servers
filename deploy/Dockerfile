@@ -7,4 +7,4 @@ COPY ai4ra_mcp ./ai4ra_mcp
 RUN uv sync --frozen --no-dev
 ENV AI4RA_MCP_HOST=0.0.0.0 AI4RA_MCP_PORT=8000
 EXPOSE 8000
-CMD ["uv", "run", "--no-sync", "ai4ra-mcp"]
+CMD ["uv", "run", "--no-sync", "mcp-servers"]

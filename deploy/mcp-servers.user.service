@@ -1,0 +1,27 @@
+# mcp-servers as a user service: no sudo, runs under the account that cloned the repo.
+# Install (as that account):
+#   mkdir -p ~/.config/systemd/user && cp deploy/mcp-servers.user.service ~/.config/systemd/user/mcp-servers.service
+#   systemctl --user daemon-reload && systemctl --user enable --now mcp-servers
+#   systemctl --user status mcp-servers        # and: journalctl --user -u mcp-servers -f
+# So it keeps running after logout and starts at boot, the account needs lingering once:
+#   loginctl enable-linger $USER             # may need an administrator to run it for you
+# Update: git pull && uv sync && systemctl --user restart mcp-servers
+
+[Unit]
+Description=mcp-servers: the federal, scholarly, screening and University of Idaho MCP servers and the AI4RA skills, one process
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/mcp-servers
+Environment=AI4RA_MCP_HOST=127.0.0.1
+Environment=AI4RA_MCP_PORT=8000
+Environment=AI4RA_MCP_CONTACT=osp@uidaho.edu
+Environment=AI4RA_MCP_S2S_WRITES=1
+Environment=AI4RA_MCP_CLICKUP_WRITES=1
+ExecStart=%h/.local/bin/uv run --no-sync mcp-servers
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

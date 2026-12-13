@@ -27,7 +27,7 @@ CURRENT = "https://www.whitehouse.gov/omb/information-resources/guidance/memoran
 ARCHIVE = "https://bidenwhitehouse.archives.gov/omb/information-for-agencies/memoranda/"
 SOURCES = {"current": CURRENT, "archive": ARCHIVE}
 # whitehouse.gov answers a browser's User-Agent; the generic one is refused by its edge.
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; ai4ra-mcp/0.1; +https://github.com/ui-insight/ai4ra-mcp)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; mcp-servers/0.1; +https://github.com/AI4RA/mcp-servers)"}
 ROWS, MAX_ROWS = 25, 200
 _cache = TTLCache()
 

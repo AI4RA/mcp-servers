@@ -1,4 +1,4 @@
-# ai4ra-mcp behind Caddy. The process listens on localhost:8000; Caddy owns TLS
+# mcp-servers behind Caddy. The process listens on localhost:8000; Caddy owns TLS
 # and the public name. Two forms, pick one.
 #
 # The process answers CORS itself (any origin), so nothing here touches
@@ -38,7 +38,7 @@ mcp.example.uidaho.edu {
     }
 
     log {
-        output file /var/log/caddy/ai4ra-mcp.log
+        output file /var/log/caddy/mcp-servers.log
         format json
     }
 }

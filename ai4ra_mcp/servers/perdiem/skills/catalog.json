@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0",
-  "repo": "ui-insight/ai4ra-mcp",
+  "repo": "AI4RA/mcp-servers",
   "server": "perdiem",
   "note": "Skills that use the perdiem server's tools. None yet.",
   "components": []

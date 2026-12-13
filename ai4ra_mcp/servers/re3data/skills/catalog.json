@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0",
-  "repo": "ui-insight/ai4ra-mcp",
+  "repo": "AI4RA/mcp-servers",
   "server": "re3data",
   "note": "Skills that use the re3data server's tools. None yet.",
   "components": []

@@ -5,7 +5,7 @@
 |                       | Needs the institution's own knowledge: no | Needs the institution's own knowledge: yes |
 |-----------------------|-------------------------------------------|--------------------------------------------|
 | Calls host tools: yes | 1. The base client (mindrouter-365)       | 2. The institution's mindrouter-365-aware server (Idaho's) |
-| Calls host tools: no  | 4. ai4ra-mcp, a general server            | 3. ai4ra-mcp, the institution's server (`uidaho`, `lakehouse`) |
+| Calls host tools: no  | 4. mcp-servers, a general server            | 3. mcp-servers, the institution's server (`uidaho`, `lakehouse`) |
 
 - **Host tools** are a client's document tools: read a range, write values, add a sheet, insert a paragraph, draw a chart. Anything that calls them, or names them, or assumes a screen, a card, a dialog or a picker, is in row 1 or 2 and does not live in this repository.
 - **This repository is row 2 of the grid's bottom half only: cells 3 and 4.** Tools over one upstream each, and guides. A guide is facts and reference material only, never a method: the shape of a correct record, the word lists, the contract, the invariants, in terms that name no client (no host, no tool names, no cells, no fills); the order of work belongs to the placement skill that reads it, so fetching a guide is reading data, not calling a skill (decided 2026-09-30 with mindrouter-365); `tests/test_guides.py` holds every component whose category is `guide` to that. What a client does with a guide is the client's.

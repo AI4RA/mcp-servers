@@ -1,6 +1,6 @@
 {
   "catalog_version": "1.0",
-  "repo": "ui-insight/ai4ra-mcp",
+  "repo": "AI4RA/mcp-servers",
   "server": "uidaho",
   "note": "Skills that use the uidaho server's tools: the policy and rate lookups, the check of a passage against university policy and of a budget's rates and cost share, the rates skill that fetches and reports the university's F&A and fringe rates with their sources, and the OpenERA feature-definition interview with its guide (the interview writes to ClickUp through the clickup server's tools, so a client needs both). Same shape as AI4RA/prompt-library's component_catalog.json, hand-maintained. Writing the rates onto a sheet is a client's job (Idaho's mindrouter-365-aware server holds that skill).",
   "components": [

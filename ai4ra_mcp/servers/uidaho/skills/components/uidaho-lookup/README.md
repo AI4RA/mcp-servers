@@ -20,4 +20,4 @@ See [`evals/`](evals/). None yet.
 
 ## Provenance
 
-Written 2026-09-14 for the MindRouter Office add-in, where it carried the page URLs itself and read them with a generic page reader. Rewritten 2026-09-22 for ui-insight/ai4ra-mcp against the uidaho server's tools, which own the URLs and the site's address scheme.
+Written 2026-09-14 for the MindRouter Office add-in, where it carried the page URLs itself and read them with a generic page reader. Rewritten 2026-09-22 for AI4RA/mcp-servers against the uidaho server's tools, which own the URLs and the site's address scheme.

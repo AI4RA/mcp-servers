@@ -127,7 +127,7 @@ async def test_search_sends_the_engine_its_fields_and_the_compatible_agent(monke
     out = await st.idstat_search("regents", rows=10)
     url, params, headers = calls[-1]
     assert url == idstat.SEARCH and params == {"IW_FIELD_WEB_STYLE": "regents", "IW_DATABASE": "Idaho Statutes", "IW_BATCHSIZE": 10}
-    assert headers["User-Agent"].startswith("Mozilla/5.0 (compatible; ai4ra-mcp/") and "ai4ra-mcp" in headers["User-Agent"]
+    assert headers["User-Agent"].startswith("Mozilla/5.0 (compatible; mcp-servers/") and "mcp-servers" in headers["User-Agent"]
     assert out["sections_matched"] == 30 and out["hits"] == 45 and out["returned"] == 10 and out["results"][0]["section"] == "22-2905" and "30 sections matched" in out["note"]
     assert out["link"].startswith(idstat.SEARCH + "?IW_FIELD_WEB_STYLE=regents")
     none = await st.idstat_search("zzqx")
