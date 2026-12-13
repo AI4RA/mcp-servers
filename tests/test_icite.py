@@ -6,7 +6,7 @@ matched to the ids asked for), the links of one paper, and bad input."""
 import json
 from pathlib import Path
 
-from ai4ra_mcp.servers.icite import server as ic
+from mcp_servers.servers.icite import server as ic
 
 PUBS = json.loads((Path(__file__).parent / "fixtures" / "icite" / "pubs.json").read_text(encoding="utf-8"))
 

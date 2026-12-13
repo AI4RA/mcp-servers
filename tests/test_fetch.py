@@ -4,7 +4,7 @@ content is one iframe onto the association-management system's event list (captu
 
 from pathlib import Path
 
-from ai4ra_mcp.common import fetch as f
+from mcp_servers.common import fetch as f
 
 FIX = Path(__file__).parent / "fixtures" / "general"
 PAGE = "https://www.ncura.edu/education/calendar.aspx"

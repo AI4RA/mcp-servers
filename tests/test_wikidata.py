@@ -5,7 +5,7 @@ batches of fifty, dates at their precision, qualifiers, identifiers left out or 
 import json
 from pathlib import Path
 
-from ai4ra_mcp.servers.wikidata import server as w
+from mcp_servers.servers.wikidata import server as w
 
 FIX = Path(__file__).parent / "fixtures" / "wikidata"
 F = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in FIX.glob("*.json")}

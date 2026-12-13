@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from ai4ra_mcp.app import SERVERS
-from ai4ra_mcp.common.skills import guide_get, guide_list, load_catalog, prompt_text
+from mcp_servers.app import SERVERS
+from mcp_servers.common.skills import guide_get, guide_list, load_catalog, prompt_text
 
-SERVERS_DIR = Path(__file__).parent.parent / "ai4ra_mcp" / "servers"
+SERVERS_DIR = Path(__file__).parent.parent / "mcp_servers" / "servers"
 HOSTS = re.compile(r"\b(Excel|Word|PowerPoint|Outlook|Teams|MindRouter)\b")   # case-sensitive: "word" and "outlook" are ordinary nouns
 CLIENT_WORDS = re.compile(r"\b(the pane|add-in|read_range|write_values|write_formulas|add_sheet|format_range|assert_cells|find_cells|get_workbook_overview|add_chart|edit_chart|tracked changes?|yellow)\b", re.I)
 CELL = re.compile(r"\b[A-Z]{1,2}\d{2,3}\b|\b[A-Z]{1,2}\d{1,3}:[A-Z]{1,2}\d{1,3}\b")   # B14, G27:K35; not the NSF lines G1 to G6
@@ -41,7 +41,7 @@ async def test_every_server_with_components_has_a_guide_tool(name):
 
 def test_the_guide_tools_answer_the_list_and_one_guide():
     import asyncio
-    from ai4ra_mcp.servers.udm import server as udm
+    from mcp_servers.servers.udm import server as udm
     tools = asyncio.run(udm.mcp.list_tools())
     assert any(t.name == "udm_guide" for t in tools)
     lst = asyncio.run(udm.mcp.call_tool("udm_guide", {}))
@@ -72,7 +72,7 @@ def test_no_skill_on_any_server_names_a_client_or_assumes_an_open_document():
     opened from one client, and three skills read from or guarded "the open message", "the workbook or document"."""
     # the last alternative is a host tool's name (excel:read_range), not a word that stands before a colon
     named = re.compile(r"mindrouter|task ?pane|\bthe pane\b|add-in|\bopen (message|document|workbook)\b|workbook or document|listed with this request|\b(excel|word|powerpoint|outlook):[a-z_]", re.I)
-    servers = Path(__file__).parent.parent / "ai4ra_mcp" / "servers"
+    servers = Path(__file__).parent.parent / "mcp_servers" / "servers"
     for name in SERVERS:
         for c in load_catalog(servers / name / "skills").get("components", []):
             found = named.search(prompt_text(servers / name / "skills", c))

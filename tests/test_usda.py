@@ -9,9 +9,9 @@ import shutil
 
 import pytest
 
-from ai4ra_mcp.servers.usda import convert
-from ai4ra_mcp.servers.usda import server as usda
-from ai4ra_mcp.servers.usda import process
+from mcp_servers.servers.usda import convert
+from mcp_servers.servers.usda import server as usda
+from mcp_servers.servers.usda import process
 
 FEDERAL = "usda-general-terms-conditions-2025"
 APHIS = "tcs-for-award-feb14-2026-until-amended_0"

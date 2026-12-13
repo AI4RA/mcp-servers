@@ -1,6 +1,6 @@
 """pubmed: esummary, efetch and idconv shapes slimmed, the esearch parameters, the optional key, and bad input."""
 
-from ai4ra_mcp.servers.pubmed import server as pm
+from mcp_servers.servers.pubmed import server as pm
 
 SUMMARY = {"uid": "37391585", "pubdate": "2023 Jun 30", "epubdate": "2023 Jun 30", "source": "Sci Rep",
            "authors": [{"name": f"Author {i}", "authtype": "Author", "clusterid": ""} for i in range(16)], "lastauthor": "Chen JN",

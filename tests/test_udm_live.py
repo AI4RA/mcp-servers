@@ -1,7 +1,7 @@
 """The published UDM schema read live: the file is where schema.DEFAULT_URL says and in the shape the server
 reads, so the next rename or reshape upstream fails here and not in a person's conversion. Needs the network."""
 
-from ai4ra_mcp.servers.udm import schema
+from mcp_servers.servers.udm import schema
 
 
 async def test_the_published_schema_loads_with_tables(monkeypatch):

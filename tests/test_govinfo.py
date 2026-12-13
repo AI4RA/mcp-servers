@@ -5,7 +5,7 @@ pieces, and bad input."""
 import json
 from pathlib import Path
 
-from ai4ra_mcp.servers.govinfo import server as gi
+from mcp_servers.servers.govinfo import server as gi
 
 FIX = Path(__file__).parent / "fixtures" / "govinfo"
 PAGES = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in FIX.glob("*.json")}

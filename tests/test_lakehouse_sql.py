@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from ai4ra_mcp.servers.lakehouse import server as lh
+from mcp_servers.servers.lakehouse import server as lh
 
 
 # ---- guards ----
@@ -77,7 +77,7 @@ def make_client(monkeypatch, script: dict, calls: list):
 
     monkeypatch.setattr(lh.httpx, "AsyncClient", Client)
     lh._tokens.clear()
-    monkeypatch.setenv("AI4RA_MCP_LAKEHOUSE_SECRET", "s3")
+    monkeypatch.setenv("MCP_SERVERS_LAKEHOUSE_SECRET", "s3")
 
 
 STMT = f"{lh.BASE}/sql/v1/statement"
@@ -141,14 +141,14 @@ async def test_sql_timeout_is_named_and_allows_the_statement_budget(monkeypatch)
 
     monkeypatch.setattr(lh.httpx, "AsyncClient", Client)
     lh._tokens.clear()
-    monkeypatch.setenv("AI4RA_MCP_LAKEHOUSE_SECRET", "s3")
+    monkeypatch.setenv("MCP_SERVERS_LAKEHOUSE_SECRET", "s3")
     out = await lh.lakehouse_sql('SELECT count(*) FROM lakehouse."s"."v"')
     assert out["error"].startswith("Marina gave no answer to the statement within 60 seconds") and "ReadTimeout" in out["error"] and "_stats" in out["error"]
     assert seen["timeout"].read == pytest.approx(lh.SQL_TIMEOUT_S + 10) and seen["timeout"].connect == 10
 
 
 def test_report_never_returns_an_empty_error():
-    client = {"id": "mr-365", "key_env": "AI4RA_MCP_LAKEHOUSE_SECRET"}
+    client = {"id": "mr-365", "key_env": "MCP_SERVERS_LAKEHOUSE_SECRET"}
     assert lh._report(client, lh.httpx.ReadTimeout(""))["error"].startswith("the lakehouse at ") and "ReadTimeout" in lh._report(client, lh.httpx.ReadTimeout(""))["error"]
     assert lh._report(client, ValueError(""))["error"] == "ValueError from the lakehouse call, with no message"
     assert lh._report(client, ValueError("Marina says so"))["error"] == "Marina says so"
@@ -182,7 +182,7 @@ async def test_rest_timeout_is_named(monkeypatch):
 
     monkeypatch.setattr(lh.httpx, "AsyncClient", Client)
     lh._tokens.clear()
-    monkeypatch.setenv("AI4RA_MCP_LAKEHOUSE_SECRET", "s3")
+    monkeypatch.setenv("MCP_SERVERS_LAKEHOUSE_SECRET", "s3")
     out = await lh.lakehouse_schema("subaward")
     assert out["error"] == "the lakehouse gave no answer to GET /query/schema within 30 seconds (ReadTimeout); ask for less in one call"
 
@@ -213,7 +213,7 @@ async def test_sql_stops_at_the_row_cap_and_cancels(monkeypatch):
 
 
 async def test_sql_without_a_secret_says_so(monkeypatch):
-    monkeypatch.delenv("AI4RA_MCP_LAKEHOUSE_SECRET", raising=False)
+    monkeypatch.delenv("MCP_SERVERS_LAKEHOUSE_SECRET", raising=False)
     out = await lh.lakehouse_sql("SELECT 1")
     assert "no API key" in out["error"]
 

@@ -5,7 +5,7 @@ could not find, the attribution on every answer, and bad input."""
 import json
 from pathlib import Path
 
-from ai4ra_mcp.servers.osm import server as om
+from mcp_servers.servers.osm import server as om
 
 FIX = Path(__file__).parent / "fixtures" / "osm"
 GEOCODE = json.loads((FIX / "geocode.json").read_text(encoding="utf-8"))

@@ -4,9 +4,9 @@ import json
 
 import pytest
 
-from ai4ra_mcp.common import http as h
-from ai4ra_mcp.common.http import TTLCache
-from ai4ra_mcp.servers.groupsio import server as g
+from mcp_servers.common import http as h
+from mcp_servers.common.http import TTLCache
+from mcp_servers.servers.groupsio import server as g
 
 SITE = "https://lists.example.edu/g/main"   # an enterprise group's address, from getgroup
 FILE = {"id": 1, "object": "file", "name": "budget.pdf", "desc": "FY27", "size": 12, "path": "plans", "type": "file_type_file", "media_type": "application/pdf",

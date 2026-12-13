@@ -2,7 +2,7 @@
 
 import datetime as dt
 
-from ai4ra_mcp.servers.clickup import server as c
+from mcp_servers.servers.clickup import server as c
 
 def ms(iso):
     return int(dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).replace(tzinfo=dt.timezone.utc if "T" not in iso else None).timestamp() * 1000) if "T" not in iso \

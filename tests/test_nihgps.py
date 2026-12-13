@@ -5,7 +5,7 @@ title with its subsections; a search within a chapter; and bad input."""
 
 from pathlib import Path
 
-from ai4ra_mcp.servers.nihgps import server as gp
+from mcp_servers.servers.nihgps import server as gp
 
 FIX = Path(__file__).parent / "fixtures" / "nihgps"
 TOC_JS = (FIX / "TOC_Web.js").read_text(encoding="utf-8")

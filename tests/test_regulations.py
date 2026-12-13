@@ -3,7 +3,7 @@ bad input, and the missing-key answer."""
 
 import pytest
 
-from ai4ra_mcp.servers.regulations import server as rg
+from mcp_servers.servers.regulations import server as rg
 
 DOC_ROW = {"type": "documents", "id": "NHTSA-2013-0009-0263",
            "attributes": {"agencyId": "NHTSA", "objectId": "09000064b95b6ab9", "frDocNum": "2026-19403", "documentType": "Rule", "withdrawn": False,

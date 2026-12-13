@@ -6,7 +6,7 @@ given); one DOI in full; a Crossref or missing DOI said; and bad input."""
 import json
 from pathlib import Path
 
-from ai4ra_mcp.servers.datacite import server as dc
+from mcp_servers.servers.datacite import server as dc
 
 FIX = Path(__file__).parent / "fixtures" / "datacite"
 PAGES = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in FIX.glob("*.json")}

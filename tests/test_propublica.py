@@ -1,6 +1,6 @@
 """propublica: Nonprofit Explorer's shapes slimmed, the search's parameters, and the not-found answer."""
 
-from ai4ra_mcp.servers.propublica import server as pp
+from mcp_servers.servers.propublica import server as pp
 
 SEARCH_ORG = {"ein": 852713318, "strein": "85-2713318", "name": "Imagine Idaho Foundation", "sub_name": "Imagine Idaho Foundation", "city": "Ketchum", "state": "ID",
               "ntee_code": "W80", "raw_ntee_code": "W80", "subseccd": 3, "has_subseccd": True, "have_filings": None, "score": 64.92153}

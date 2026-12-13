@@ -7,9 +7,9 @@ import logging
 
 from starlette.testclient import TestClient
 
-from ai4ra_mcp.app import build_app
-from ai4ra_mcp.common import http as h
-from ai4ra_mcp.servers.perdiem import server as perdiem
+from mcp_servers.app import build_app
+from mcp_servers.common import http as h
+from mcp_servers.servers.perdiem import server as perdiem
 
 
 def test_http_client_loggers_are_quiet_and_redacting(caplog):
@@ -103,11 +103,11 @@ def test_describe_auth_fields_and_reasons_agree_with_the_middleware():
 
 
 def test_header_log_describes_every_request_and_never_a_value(monkeypatch, caplog):
-    """With AI4RA_MCP_LOG_HEADERS=1 the middleware logs one WARNING per request: method, path, whether an
+    """With MCP_SERVERS_LOG_HEADERS=1 the middleware logs one WARNING per request: method, path, whether an
     Authorization header arrived and was accepted (and why not), its fields with the credential redacted, and the
     header names (the happy path and the sad ones alike, so a grep picks either); off, or unset, nothing is logged;
     no credential appears in any record."""
-    monkeypatch.delenv("AI4RA_MCP_PERDIEM_KEY", raising=False)
+    monkeypatch.delenv("MCP_SERVERS_PERDIEM_KEY", raising=False)
     monkeypatch.setenv(h.LOG_HEADERS_ENV, "1")
 
     async def fake_get_json(url, params=None, headers=None):
@@ -124,7 +124,7 @@ def test_header_log_describes_every_request_and_never_a_value(monkeypatch, caplo
             return json.loads(r.json()["result"]["content"][0]["text"])
 
         def lines():
-            return [r.getMessage() for r in caplog.records if r.name == "ai4ra_mcp.headers"]
+            return [r.getMessage() for r in caplog.records if r.name == "mcp_servers.headers"]
 
         caplog.clear()
         assert call({"Authorization": "Bearer SECRET_ACCEPTED_KEY"})["returned"] == 0
@@ -150,7 +150,7 @@ def test_header_log_describes_every_request_and_never_a_value(monkeypatch, caplo
         assert client.get("/").status_code == 200
         assert lines()[0].startswith("GET /: authorization absent; headers: ")
         assert "SECRET" not in "".join(lines()) and "SECRET" not in caplog.text
-        assert all(r.levelno == logging.WARNING for r in caplog.records if r.name == "ai4ra_mcp.headers")
+        assert all(r.levelno == logging.WARNING for r in caplog.records if r.name == "mcp_servers.headers")
         for off in ("", "0", "true", "yes"):
             monkeypatch.setenv(h.LOG_HEADERS_ENV, off)
             caplog.clear()

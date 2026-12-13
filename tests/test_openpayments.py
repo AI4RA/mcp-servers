@@ -6,7 +6,7 @@ POST query; research payments in both views; the summary across years; and bad i
 import json
 from pathlib import Path
 
-from ai4ra_mcp.servers.openpayments import server as op
+from mcp_servers.servers.openpayments import server as op
 
 FIX = Path(__file__).parent / "fixtures" / "openpayments"
 PAGES = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in FIX.glob("*.json")}

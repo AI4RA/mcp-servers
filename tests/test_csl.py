@@ -3,7 +3,7 @@ Built from the public downloadable list (which needs no key), not the keyed sear
 
 import pytest
 
-from ai4ra_mcp.servers.csl import server as csl
+from mcp_servers.servers.csl import server as csl
 
 SDN = {"addresses": [{"city": "London", "country": "GB", "address": "4th Floor, 189 Marsh Wall", "state": None, "postal_code": "E14 9SH"},
                      {"city": "Havana", "country": "CU", "address": "Edificio Atlantic, Oficina 4 H", "state": None, "postal_code": "10400"}],

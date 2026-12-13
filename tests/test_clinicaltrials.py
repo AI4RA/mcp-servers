@@ -1,6 +1,6 @@
 """clinicaltrials: the v2 study shapes slimmed, the search parameters, the NCT id check and bad input."""
 
-from ai4ra_mcp.servers.clinicaltrials import server as ct
+from mcp_servers.servers.clinicaltrials import server as ct
 
 LISTED = {"protocolSection": {
     "identificationModule": {"nctId": "NCT05109923", "briefTitle": "Onnit Labs New Mood Supplementation in Healthy College Students",

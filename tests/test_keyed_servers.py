@@ -6,13 +6,13 @@ import json
 import pytest
 from starlette.testclient import TestClient
 
-from ai4ra_mcp.app import build_app
-from ai4ra_mcp.common import http as h
-from ai4ra_mcp.servers.fac import server as fac
-from ai4ra_mcp.servers.nih import server as nih
-from ai4ra_mcp.servers.lakehouse import server as lakehouse
-from ai4ra_mcp.servers.nsf import server as nsf
-from ai4ra_mcp.servers.sam import server as sam
+from mcp_servers.app import build_app
+from mcp_servers.common import http as h
+from mcp_servers.servers.fac import server as fac
+from mcp_servers.servers.nih import server as nih
+from mcp_servers.servers.lakehouse import server as lakehouse
+from mcp_servers.servers.nsf import server as nsf
+from mcp_servers.servers.sam import server as sam
 
 NIH_PROJECT = {
     "appl_id": 10748490, "project_num": "1I01HX003627-01A2", "core_project_num": "I01HX003627", "project_title": "Shared decision making",
@@ -97,27 +97,27 @@ def test_fac_slim_records():
     (lakehouse.lakehouse_files, {"stream": "s"}), (lakehouse.lakehouse_file, {"stream": "s", "hash": "h"}),
 ])
 async def test_keyed_tool_without_key_says_so(monkeypatch, tool, args):
-    monkeypatch.delenv("AI4RA_MCP_SAM_KEY", raising=False)
-    monkeypatch.delenv("AI4RA_MCP_FAC_KEY", raising=False)
-    monkeypatch.delenv("AI4RA_MCP_LAKEHOUSE_SECRET", raising=False)
+    monkeypatch.delenv("MCP_SERVERS_SAM_KEY", raising=False)
+    monkeypatch.delenv("MCP_SERVERS_FAC_KEY", raising=False)
+    monkeypatch.delenv("MCP_SERVERS_LAKEHOUSE_SECRET", raising=False)
     out = await tool(**args)
     assert "no API key" in out["error"]
 
 
 def test_api_key_prefers_request_bearer(monkeypatch):
-    monkeypatch.setenv("AI4RA_MCP_FAC_KEY", "env-key")
-    assert h.api_key("AI4RA_MCP_FAC_KEY") == "env-key"
+    monkeypatch.setenv("MCP_SERVERS_FAC_KEY", "env-key")
+    assert h.api_key("MCP_SERVERS_FAC_KEY") == "env-key"
     token = h.request_key.set("user-key")
     try:
-        assert h.api_key("AI4RA_MCP_FAC_KEY") == "user-key"
+        assert h.api_key("MCP_SERVERS_FAC_KEY") == "user-key"
     finally:
         h.request_key.reset(token)
-    assert h.api_key("AI4RA_MCP_FAC_KEY") == "env-key"
+    assert h.api_key("MCP_SERVERS_FAC_KEY") == "env-key"
 
 
 def test_bearer_middleware_reaches_the_tool(monkeypatch):
     """A bearer token on the HTTP request is the key the fac tool uses; the environment has none."""
-    monkeypatch.delenv("AI4RA_MCP_FAC_KEY", raising=False)
+    monkeypatch.delenv("MCP_SERVERS_FAC_KEY", raising=False)
     seen = {}
 
     async def fake_get_json(url, params=None, headers=None):
@@ -181,7 +181,7 @@ async def test_lakehouse_token_is_minted_once_and_sent_as_bearer(monkeypatch):
 
     monkeypatch.setattr(lakehouse.httpx, "AsyncClient", Client)
     lakehouse._tokens.clear()
-    monkeypatch.setenv("AI4RA_MCP_LAKEHOUSE_SECRET", "s3")
+    monkeypatch.setenv("MCP_SERVERS_LAKEHOUSE_SECRET", "s3")
     out = await lakehouse.lakehouse_streams()
     out2 = await lakehouse.lakehouse_streams()
     assert out["querying"] == ["q"] and out2["querying"] == ["q"]
@@ -236,7 +236,7 @@ async def test_lakehouse_query_aggregate_without_group_by_is_one_sql_statement(m
 async def test_lakehouse_query_aggregate_is_typed_in_the_schema():
     """The aggregate item's keys and the five functions are in the published input schema, not only in the prose:
     a small model sent {function, on, as} and had only the docstring to correct it from."""
-    srv, _ = lakehouse.make_server("lakehouse", "mr-365", "AI4RA_MCP_LAKEHOUSE_SECRET")
+    srv, _ = lakehouse.make_server("lakehouse", "mr-365", "MCP_SERVERS_LAKEHOUSE_SECRET")
     tool = [t for t in await srv.list_tools() if t.name == "lakehouse_query"][0]
     item = tool.input_schema["$defs"]["Aggregate"]
     assert set(item["properties"]) == {"fn", "column", "alias"} and item["required"] == ["fn", "column"]
@@ -246,18 +246,18 @@ async def test_lakehouse_query_aggregate_is_typed_in_the_schema():
 
 def test_lakehouse_second_client_names():
     """A second configured client is mounted at lakehouse-<id> with its own secret variable (the names need `re`)."""
-    assert lakehouse.mount_name(0, "mr-365") == "lakehouse" and lakehouse.key_env(0, "mr-365") == "AI4RA_MCP_LAKEHOUSE_SECRET"
+    assert lakehouse.mount_name(0, "mr-365") == "lakehouse" and lakehouse.key_env(0, "mr-365") == "MCP_SERVERS_LAKEHOUSE_SECRET"
     assert lakehouse.mount_name(1, "OSP Reports") == "lakehouse-osp-reports"
-    assert lakehouse.key_env(1, "OSP Reports") == "AI4RA_MCP_LAKEHOUSE_SECRET_OSP_REPORTS"
+    assert lakehouse.key_env(1, "OSP Reports") == "MCP_SERVERS_LAKEHOUSE_SECRET_OSP_REPORTS"
 
 
 def test_lakehouse_client_comes_from_the_bearer_or_defaults(monkeypatch):
     """A bearer of `<client id>:<secret>` runs as that client (2026-10-02); a bare bearer is the mounted client's secret;
     nothing sent falls back to the deployment's secret for the mounted client, and to no credentials at all."""
-    client = {"id": "mr-365", "key_env": "AI4RA_MCP_LAKEHOUSE_SECRET"}
-    monkeypatch.delenv("AI4RA_MCP_LAKEHOUSE_SECRET", raising=False)
+    client = {"id": "mr-365", "key_env": "MCP_SERVERS_LAKEHOUSE_SECRET"}
+    monkeypatch.delenv("MCP_SERVERS_LAKEHOUSE_SECRET", raising=False)
     assert lakehouse._creds(client) is None and lakehouse._client_id(client) == "mr-365"
-    monkeypatch.setenv("AI4RA_MCP_LAKEHOUSE_SECRET", "held")
+    monkeypatch.setenv("MCP_SERVERS_LAKEHOUSE_SECRET", "held")
     assert lakehouse._creds(client) == ("mr-365", "held")
     for sent, want in [("plain-secret", ("mr-365", "plain-secret")),
                        ("osp-reports:their-secret", ("osp-reports", "their-secret")),
@@ -293,7 +293,7 @@ async def test_lakehouse_bearer_client_is_the_one_minted_for(monkeypatch):
 
     monkeypatch.setattr(lakehouse.httpx, "AsyncClient", Client)
     lakehouse._tokens.clear()
-    monkeypatch.setenv("AI4RA_MCP_LAKEHOUSE_SECRET", "s3")
+    monkeypatch.setenv("MCP_SERVERS_LAKEHOUSE_SECRET", "s3")
     token = h.request_key.set("osp-reports:their-secret")
     try:
         out = await lakehouse.lakehouse_streams()

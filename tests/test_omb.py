@@ -5,7 +5,7 @@ memorandum by number in its several spellings; the browser-like User-Agent sent;
 
 from pathlib import Path
 
-from ai4ra_mcp.servers.omb import server as o
+from mcp_servers.servers.omb import server as o
 
 FIX = Path(__file__).parent / "fixtures" / "omb"
 CURRENT = (FIX / "current.html").read_text(encoding="utf-8")

@@ -3,7 +3,7 @@ Against the mock (any copy) this exercises every tool including a submission; ag
 Grants.gov environment set S2S_LIVE_READONLY=1 to stop before submitting.
 
     S2S_LIVE_ENDPOINT=https://host/s2s-mock/grantsws-applicant/services/v2/ApplicantWebServicesSoapPort \\
-    AI4RA_MCP_S2S_CERT_FILE=... AI4RA_MCP_S2S_KEY_FILE=... [AI4RA_MCP_S2S_CA_FILE=...] AI4RA_MCP_S2S_WRITES=1 \\
+    MCP_SERVERS_S2S_CERT_FILE=... MCP_SERVERS_S2S_KEY_FILE=... [MCP_SERVERS_S2S_CA_FILE=...] MCP_SERVERS_S2S_WRITES=1 \\
     S2S_LIVE_OPPORTUNITY=NSF-25-999 uv run pytest tests/test_s2s_live.py -v
 """
 
@@ -23,8 +23,8 @@ NS_GRANT = "http://apply.grants.gov/system/MetaGrantApplication"
 
 @pytest.fixture(scope="module")
 def s2s(monkeypatch_module):
-    monkeypatch_module.setenv("AI4RA_MCP_S2S_ENDPOINT", LIVE)
-    from ai4ra_mcp.servers.s2s import server
+    monkeypatch_module.setenv("MCP_SERVERS_S2S_ENDPOINT", LIVE)
+    from mcp_servers.servers.s2s import server
     monkeypatch_module.setattr(server, "DEFAULT_ENDPOINT", LIVE)
     return server
 

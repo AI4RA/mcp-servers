@@ -2,7 +2,7 @@
 
 import datetime as dt
 
-from ai4ra_mcp.servers.perdiem import server as p
+from mcp_servers.servers.perdiem import server as p
 
 MONTHS = [{"value": 167, "number": 1, "short": "Jan", "long": "January"}, {"value": 167, "number": 2, "short": "Feb", "long": "February"},
           {"value": 167, "number": 3, "short": "Mar", "long": "March"}, {"value": 167, "number": 4, "short": "Apr", "long": "April"},

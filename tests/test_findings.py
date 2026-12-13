@@ -4,10 +4,10 @@ gives, in its prompt, in the same order, so a client can read a check's reply wi
 import re
 from pathlib import Path
 
-from ai4ra_mcp.app import META, SERVERS
-from ai4ra_mcp.common.skills import load_catalog, prompt_text
+from mcp_servers.app import META, SERVERS
+from mcp_servers.common.skills import load_catalog, prompt_text
 
-SERVERS_DIR = Path(__file__).parent.parent / "ai4ra_mcp" / "servers"
+SERVERS_DIR = Path(__file__).parent.parent / "mcp_servers" / "servers"
 FORM = re.compile(r'''^\s*finding\. \S.*\n\s*Statement: "<[^"\n]+>"\n\s*"<[^"\n]+>" <[^>\n]+>\n\s*Suggested Fix: <Add \| Change \| Remove> <[^>\n]+>$''', re.M)
 # what a check holds to its source, and the document it comes from: a passage's sentences, or a budget's lines, one
 # for each cell, placed by the line's opening (its address through its value) since a formula is not a sentence (#65, #66)
@@ -110,7 +110,7 @@ def test_a_budget_check_places_each_finding_on_the_line_that_would_change():
 async def test_a_check_takes_its_passage_as_a_prompt_argument_and_is_served_unchanged_as_a_guide():
     """A client that shows a prompt as a form asks for the passage; one that reads the skill as a guide or a file
     supplies the passage itself, and gets the text word for word (#28)."""
-    from ai4ra_mcp.common.skills import guide_get
+    from mcp_servers.common.skills import guide_get
     wanted = {"cfr-check": ["passage", "date"], "policy-check": ["passage"], "budget-cfr-check": ["budget", "date"], "budget-policy-check": ["budget"]}
     for server, c, text in checks():
         listed = next(p for p in await SERVERS[server].list_prompts() if p.name == c["slug"])

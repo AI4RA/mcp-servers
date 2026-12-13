@@ -7,8 +7,8 @@ from pathlib import Path
 
 import httpx
 
-from ai4ra_mcp.common import http as h
-from ai4ra_mcp.servers.wolfram import server as w
+from mcp_servers.common import http as h
+from mcp_servers.servers.wolfram import server as w
 
 FIX = Path(__file__).parent / "fixtures" / "wolfram"
 F = {p.stem: p.read_text(encoding="utf-8") for p in FIX.glob("*.txt")}

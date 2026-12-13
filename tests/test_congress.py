@@ -5,7 +5,7 @@ a header, a missing key, and bad input."""
 import json
 from pathlib import Path
 
-from ai4ra_mcp.servers.congress import server as cg
+from mcp_servers.servers.congress import server as cg
 
 FIX = Path(__file__).parent / "fixtures" / "congress"
 PAGES = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in FIX.glob("*.json")}

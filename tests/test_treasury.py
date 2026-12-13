@@ -5,7 +5,7 @@ none); the filters each tool sends; a conversion at the rate in effect on a date
 import json
 from pathlib import Path
 
-from ai4ra_mcp.servers.treasury import server as tr
+from mcp_servers.servers.treasury import server as tr
 
 FIX = Path(__file__).parent / "fixtures" / "treasury"
 QUARTER = json.loads((FIX / "quarter.json").read_text(encoding="utf-8"))

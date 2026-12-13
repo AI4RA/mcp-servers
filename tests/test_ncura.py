@@ -7,7 +7,7 @@ date that disagrees with its heading kept and said; the Markdown table and detai
 
 from pathlib import Path
 
-from ai4ra_mcp.servers.ncura import server as n
+from mcp_servers.servers.ncura import server as n
 
 FIX = Path(__file__).parent / "fixtures" / "ncura"
 F = {p.stem: p.read_text(encoding="utf-8") for p in FIX.glob("*.html")}

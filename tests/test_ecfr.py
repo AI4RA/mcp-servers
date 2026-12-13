@@ -7,7 +7,7 @@ import json
 import pytest
 from mcp.server.mcpserver.exceptions import ToolError, UnexpectedToolError
 
-from ai4ra_mcp.servers.ecfr import server as ecfr
+from mcp_servers.servers.ecfr import server as ecfr
 
 HIT = {"type": "Section", "hierarchy": {"title": "2", "subtitle": "A", "chapter": "II", "part": "200", "subpart": "E", "section": "200.430"},
        "headings": {"title": "Federal Financial Assistance", "part": "Uniform Administrative Requirements, Cost Principles, and Audit Requirements for Federal Awards",
@@ -209,7 +209,7 @@ async def test_a_long_section_with_no_subheadings_is_paged_and_a_shorter_one_com
 
 
 async def test_the_size_of_a_read_is_the_server_s_and_a_size_a_caller_sends_is_ignored(monkeypatch):
-    from ai4ra_mcp.common import text
+    from mcp_servers.common import text
 
     mid = _section("200.413", [f"({letter}) <I>Heading {letter}.</I> {FILL}" for letter in "abcde"])   # about 3,800 characters, with subheadings
 

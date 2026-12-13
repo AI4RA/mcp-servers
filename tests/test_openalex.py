@@ -1,6 +1,6 @@
 """openalex: the API's shapes slimmed, the filter string each search builds, the group_by and cites calls, the optional key kept out of the cache, and the abstract put back together."""
 
-from ai4ra_mcp.servers.openalex import server as oa
+from mcp_servers.servers.openalex import server as oa
 
 WORK = {"id": "https://openalex.org/W4410975945", "doi": "https://doi.org/10.1093/treephys/tpaf063",
         "title": "Unveiling the integration of above- and below-ground tree carbon-hydraulic traits in Amazonian trees across hydrological niches",

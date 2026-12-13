@@ -5,7 +5,7 @@ updated date, the salary cap by fiscal year with its notice, the cap on a date, 
 from datetime import date
 from pathlib import Path
 
-from ai4ra_mcp.servers.nihdates import server as n
+from mcp_servers.servers.nihdates import server as n
 
 FIX = Path(__file__).parent / "fixtures" / "nihdates"
 DUE = (FIX / "due.html").read_text(encoding="utf-8")

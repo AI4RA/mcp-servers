@@ -1,6 +1,6 @@
 """orcid: the iD checksum, the record's nested groups slimmed, and the Solr query a search builds."""
 
-from ai4ra_mcp.servers.orcid import server as orcid
+from mcp_servers.servers.orcid import server as orcid
 
 EMPLOYMENT = {"put-code": 5934190, "department-name": "Office of Research and Economic Development", "role-title": "Director, Northwest Knowledge Network (NKN)",
               "start-date": {"year": {"value": "2010"}, "month": {"value": "10"}, "day": {"value": "15"}}, "end-date": None,

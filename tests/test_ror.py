@@ -1,6 +1,6 @@
 """ror: a ROR v2 record slimmed, the search's query and filter, the affiliation match's shape, and id handling."""
 
-from ai4ra_mcp.servers.ror import server as ror
+from mcp_servers.servers.ror import server as ror
 
 UI = {"admin": {"created": {"date": "2018-11-14"}, "last_modified": {"date": "2024-12-11", "schema_version": "2.1"}},
       "domains": ["uidaho.edu"], "established": 1889,

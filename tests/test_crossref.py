@@ -1,6 +1,6 @@
 """crossref: the API's shapes slimmed, the filter string a search builds, the JATS stripped from an abstract."""
 
-from ai4ra_mcp.servers.crossref import server as cr
+from mcp_servers.servers.crossref import server as cr
 
 WORK = {"DOI": "10.1371/journal.pone.0266781", "type": "journal-article", "publisher": "Public Library of Science (PLoS)", "volume": "17", "issue": "4", "page": "e0266781",
         "is-referenced-by-count": 6, "title": ["6 month serologic response to the Pfizer-BioNTech COVID-19 vaccine among healthcare workers"], "container-title": ["PLOS ONE"],

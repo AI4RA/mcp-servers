@@ -5,7 +5,7 @@ sends (kind to type, institute to primaryic, dates to MMDDYYYY), paging, and bad
 import json
 from pathlib import Path
 
-from ai4ra_mcp.servers.nihguide import server as ng
+from mcp_servers.servers.nihguide import server as ng
 
 FIX = Path(__file__).parent / "fixtures" / "nihguide"
 NOTICES = json.loads((FIX / "notices.json").read_text(encoding="utf-8"))

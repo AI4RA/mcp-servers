@@ -5,7 +5,7 @@ with its entrances and parking, the categories counted, the key sent as the map 
 import json
 from pathlib import Path
 
-from ai4ra_mcp.servers.campusmap import server as cm
+from mcp_servers.servers.campusmap import server as cm
 
 FIX = Path(__file__).parent / "fixtures" / "campusmap"
 CATS = json.loads((FIX / "categories.json").read_text(encoding="utf-8"))

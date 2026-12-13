@@ -1,6 +1,6 @@
 """osti: the record shape slimmed, the search parameters and the X-Total-Count header, and bad input."""
 
-from ai4ra_mcp.servers.osti import server as o
+from mcp_servers.servers.osti import server as o
 
 RECORD = {"language": "English", "entry_date": "2026-08-21T14:41:02Z", "report_number": "INL/JOU-24-76155-Rev000", "identifier": "AC07-05ID14517; EE0008256; EE0008910",
           "journal_issue": "50", "nondoe_contract_number": "IN1016152", "country_publication": "United States", "publisher": "American Chemical Society (ACS)",

@@ -9,8 +9,8 @@ import json
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from ai4ra_mcp.servers.classes import banner
-from ai4ra_mcp.servers.classes import server as classes
+from mcp_servers.servers.classes import banner
+from mcp_servers.servers.classes import server as classes
 
 FIX = Path(__file__).parent / "fixtures" / "classes"
 TERMS = json.loads((FIX / "getTerms.json").read_text())

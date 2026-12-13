@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from ai4ra_mcp.servers.events import server as ev
-from ai4ra_mcp.servers.events import trumba
+from mcp_servers.servers.events import server as ev
+from mcp_servers.servers.events import trumba
 
 FEED = json.loads((Path(__file__).parent / "fixtures" / "events" / "feed.json").read_text(encoding="utf-8"))
 BY_ID = {e["eventID"]: e for e in FEED}

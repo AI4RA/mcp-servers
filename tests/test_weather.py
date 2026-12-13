@@ -4,7 +4,7 @@ on 2026-10-16: the point read once and its grid followed, periods slimmed, an ob
 import json
 from pathlib import Path
 
-from ai4ra_mcp.servers.weather import server as wx
+from mcp_servers.servers.weather import server as wx
 
 FIX = Path(__file__).parent / "fixtures" / "weather"
 F = {name: json.loads((FIX / f"{name}.json").read_text(encoding="utf-8")) for name in ("point", "forecast", "stations", "observation", "alerts", "office", "zones")}

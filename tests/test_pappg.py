@@ -5,7 +5,7 @@ a search across chapters; and bad input."""
 
 from pathlib import Path
 
-from ai4ra_mcp.servers.pappg import server as pg
+from mcp_servers.servers.pappg import server as pg
 
 FIX = Path(__file__).parent / "fixtures" / "pappg"
 PAGES = {p.stem: p.read_text(encoding="utf-8") for p in FIX.glob("*.html")}

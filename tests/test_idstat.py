@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from ai4ra_mcp.servers.idstat import idstat
-from ai4ra_mcp.servers.idstat import server as st
+from mcp_servers.servers.idstat import idstat
+from mcp_servers.servers.idstat import server as st
 
 FIX = Path(__file__).parent / "fixtures" / "idstat"
 PAGES = {p.stem: p.read_text(encoding="utf-8") for p in FIX.glob("*.html")}

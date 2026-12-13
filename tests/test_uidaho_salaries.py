@@ -3,7 +3,7 @@ salary book's lines read with the department lines above them (name, title, FY o
 stipend), a search by name, title or department, and the book's year, as-of date and link on every answer. The lines
 here are made in the book's shape; the real book is a public record read live."""
 
-from ai4ra_mcp.servers.uidaho import server as u
+from mcp_servers.servers.uidaho import server as u
 
 PAGE = """<h3>FY2027 Budget books</h3><p>Employee salaries (coming soon)</p>
 <h3>FY2026 Budget books</h3><p><a href="https://content-hub.uidaho.edu/api/public/content/abc?v=1">Employee salaries</a> Faculty, exempt and classified salaries</p>

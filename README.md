@@ -16,8 +16,8 @@ read and write cells, paragraphs and slides.
 
 Every tool is read-only, with two exceptions that are off unless the
 deployment turns them on and are annotated as writes: the `clickup` server's
-task writes (`AI4RA_MCP_CLICKUP_WRITES=1`) and the `s2s` server's
-`s2s_submit` (`AI4RA_MCP_S2S_WRITES=1`). The compose file and the systemd
+task writes (`MCP_SERVERS_CLICKUP_WRITES=1`) and the `s2s` server's
+`s2s_submit` (`MCP_SERVERS_S2S_WRITES=1`). The compose file and the systemd
 units turn both on; each write is as the person whose credential the call
 carries, and a client asks the person before any tool not marked read-only.
 
@@ -63,7 +63,7 @@ works without one and a key raises its quota.
 | `/govinfo/mcp` | GovInfo (Government Publishing Office) | **required** (api.data.gov) | `govinfo_index`, `govinfo_collections`, `govinfo_search`, `govinfo_package`, `govinfo_text` | none |
 | `/congress/mcp` | Congress.gov | **required** (api.data.gov) | `congress_index`, `congress_bill`, `congress_bill_actions`, `congress_bills`, `congress_laws`, `congress_members` | none |
 | `/grants/mcp` | grants.gov | none | `grants_gov_search`, `grants_gov_opportunity`, `grants_guide` | `funding-opportunity-finder` |
-| `/s2s/mcp` (not in the index yet) | the Grants.gov Applicant System-to-System (S2S) SOAP service, at any endpoint: training, production, or the deployment's default (a mock) | optional (the person's own S2S certificate and key as a bearer bundle; a deployment may hold a fallback that only the mock accepts) | `s2s_index`, `s2s_check`, `s2s_opportunity`, `s2s_validate_package`, `s2s_submissions`, `s2s_application_info`; with `AI4RA_MCP_S2S_WRITES=1` also `s2s_submit` (off by default) | none yet |
+| `/s2s/mcp` (not in the index yet) | the Grants.gov Applicant System-to-System (S2S) SOAP service, at any endpoint: training, production, or the deployment's default (a mock) | optional (the person's own S2S certificate and key as a bearer bundle; a deployment may hold a fallback that only the mock accepts) | `s2s_index`, `s2s_check`, `s2s_opportunity`, `s2s_validate_package`, `s2s_submissions`, `s2s_application_info`; with `MCP_SERVERS_S2S_WRITES=1` also `s2s_submit` (off by default) | none yet |
 
 **Awards held**
 
@@ -124,7 +124,7 @@ works without one and a key raises its quota.
 
 | Path | Upstream | Key | Tools | Skills |
 |---|---|---|---|---|
-| `/clickup/mcp` | ClickUp, as the person | **required** (ClickUp personal API token) | `clickup_index`, `clickup_whoami`, `clickup_tasks_search` (the whole workspace in one call: by assignee, status, space, list or tag), `clickup_workspace`, `clickup_tasks`, `clickup_task`, `clickup_list_fields` (a list's custom fields with a drop-down's options); with `AI4RA_MCP_CLICKUP_WRITES=1` also `clickup_task_create`, `clickup_task_update`, `clickup_task_comment`, `clickup_task_attach`, `clickup_task_field_set` (off by default; the compose file and the systemd units turn them on, #60) | none yet (the skill that files a piece of mail into a project goes here; `feature-prd-interview` on `uidaho` writes through these tools) |
+| `/clickup/mcp` | ClickUp, as the person | **required** (ClickUp personal API token) | `clickup_index`, `clickup_whoami`, `clickup_tasks_search` (the whole workspace in one call: by assignee, status, space, list or tag), `clickup_workspace`, `clickup_tasks`, `clickup_task`, `clickup_list_fields` (a list's custom fields with a drop-down's options); with `MCP_SERVERS_CLICKUP_WRITES=1` also `clickup_task_create`, `clickup_task_update`, `clickup_task_comment`, `clickup_task_attach`, `clickup_task_field_set` (off by default; the compose file and the systemd units turn them on, #60) | none yet (the skill that files a piece of mail into a project goes here; `feature-prd-interview` on `uidaho` writes through these tools) |
 | `/groupsio/mcp` | Groups.io, as the person, read only | **required** (Groups.io API key) | `groupsio_index`, `groupsio_groups`, `groupsio_search`, `groupsio_topics`, `groupsio_topic`, `groupsio_message`, `groupsio_wiki`, `groupsio_files`, `groupsio_events` | none |
 
 | `/github/mcp` | none: GitHub's own remote MCP server holds the tools | none (the key is GitHub's server's) | `github_guide` | `code-change` (a described change as a pull request on an agent branch), `actions-check` (one look at the Actions runs); both name GitHub's tools in `requires` |
@@ -211,7 +211,7 @@ one entry per mounted server:
   "mcp": "perdiem/mcp",
   "skills": "perdiem/skills/catalog.json",
   "skills_base": "perdiem/skills/",
-  "web": "https://github.com/AI4RA/mcp-servers/blob/main/ai4ra_mcp/servers/perdiem/skills/",
+  "web": "https://github.com/AI4RA/mcp-servers/blob/main/mcp_servers/servers/perdiem/skills/",
   "key": {"required": true, "hint": "Paste your api.data.gov key, free from https://api.data.gov/signup/ (DEMO_KEY works for a few calls an hour)."},
   "tools": ["gsa_perdiem_index", "gsa_perdiem_rates", "gsa_perdiem_mie_breakdown"],
   "prompts": [],
@@ -400,11 +400,11 @@ those six servers.
   under [Adding a keyed server to Claude.ai](#adding-a-keyed-server-to-claudeai).
 - **A client that cannot add a header** (a stdio run has no HTTP at all;
   Claude.ai without the request-headers beta): the deployment holds a
-  fallback key in the server's environment variable (`AI4RA_MCP_SAM_KEY`,
-  `AI4RA_MCP_FAC_KEY`, `AI4RA_MCP_REGULATIONS_KEY`, `AI4RA_MCP_PERDIEM_KEY`,
-  `AI4RA_MCP_CSL_KEY`, `AI4RA_MCP_GOVINFO_KEY`, `AI4RA_MCP_CONGRESS_KEY`,
-  `AI4RA_MCP_SCORECARD_KEY`, `AI4RA_MCP_BLS_KEY`, `AI4RA_MCP_PUBMED_KEY`,
-  `AI4RA_MCP_OPENALEX_KEY`, `AI4RA_MCP_LAKEHOUSE_SECRET`), used only for a request that sends no
+  fallback key in the server's environment variable (`MCP_SERVERS_SAM_KEY`,
+  `MCP_SERVERS_FAC_KEY`, `MCP_SERVERS_REGULATIONS_KEY`, `MCP_SERVERS_PERDIEM_KEY`,
+  `MCP_SERVERS_CSL_KEY`, `MCP_SERVERS_GOVINFO_KEY`, `MCP_SERVERS_CONGRESS_KEY`,
+  `MCP_SERVERS_SCORECARD_KEY`, `MCP_SERVERS_BLS_KEY`, `MCP_SERVERS_PUBMED_KEY`,
+  `MCP_SERVERS_OPENALEX_KEY`, `MCP_SERVERS_LAKEHOUSE_SECRET`), used only for a request that sends no
   token. That is a deployment's choice, not the design: everyone through
   that deployment then shares one quota, and most deployments set none.
 
@@ -422,7 +422,7 @@ to get one. Every other tool answers:
 }
 ```
 
-With `AI4RA_MCP_LOG_HEADERS=1` in the environment, the one logging switch,
+With `MCP_SERVERS_LOG_HEADERS=1` in the environment, the one logging switch,
 the process logs one WARNING line per request on any path: method, path,
 whether an `Authorization` header arrived and whether the middleware
 accepted it (and why not), the header's fields as received with its
@@ -476,7 +476,7 @@ model. Caches are in memory, one per server, and do not survive a restart.
 self-hosted metasearch that merges Google, Bing, DuckDuckGo, Brave, Startpage
 and Wikipedia with no key; the compose file runs it as a second container on
 the compose network only, with `deploy/searxng/settings.yml` (JSON output on,
-limiter off). `AI4RA_MCP_SEARXNG_URL` names it (default
+limiter off). `MCP_SERVERS_SEARXNG_URL` names it (default
 `http://127.0.0.1:8080`). Results carry title, address, snippet and the
 engines that found them; an engine that is rate-limiting drops out and the
 tool says so. When the backend is down the tool answers with a plain error
@@ -489,7 +489,7 @@ categories general, news, science and it; the tool pins safe search on every
 request, refuses a query that contains a blocklisted word, drops any result
 whose address, title or snippet matches the blocklist and reports how many
 it dropped. The blocklist covers adult, gambling and piracy terms as whole
-words or domain fragments; `AI4RA_MCP_SEARCH_BLOCK` adds more, comma
+words or domain fragments; `MCP_SERVERS_SEARCH_BLOCK` adds more, comma
 separated.
 
 `fetch_document` reads a public web page or PDF as plain text, in pages
@@ -552,8 +552,8 @@ The AI4RA Unified Data Model, the vendor-neutral specification for
 research-administration data, read from the schema JSON its repository
 publishes on GitHub Pages
 (https://ui-insight.github.io/AI4RA-UDM/data/udm_schema.json, UDM 3; the
-prose spec is in the AI4RA-UDM repository). No key. `AI4RA_MCP_UDM_SCHEMA_URL`
-points at another copy and `AI4RA_MCP_UDM_SCHEMA_FILE` reads a local file
+prose spec is in the AI4RA-UDM repository). No key. `MCP_SERVERS_UDM_SCHEMA_URL`
+points at another copy and `MCP_SERVERS_UDM_SCHEMA_FILE` reads a local file
 instead, which is how a checkout ahead of the published release is served;
 the published copy is cached a day, and every answer carries the version it
 came from.
@@ -788,7 +788,7 @@ days before publication, and to read the body from `raw_text_url` with
 Regulations.gov, https://api.regulations.gov/v4/, a JSON:API over the public
 rulemaking dockets. A free api.data.gov key, the person's own, sent by the
 client as a bearer token and forwarded as `X-Api-Key`;
-`AI4RA_MCP_REGULATIONS_KEY` is a deployment's fallback. **The limit is 1,000
+`MCP_SERVERS_REGULATIONS_KEY` is a deployment's fallback. **The limit is 1,000
 requests an hour per key**, and DEMO_KEY is shared by everyone and good for
 a handful. Documents by words, type (Notice, Proposed Rule, Rule, Supporting
 & Related Material, Other), agency id, docket, posted dates or only those
@@ -828,7 +828,7 @@ engine mints per search, so the server asks for the rows it wants in one
 batch and pages no further. The engine answers nothing (200, an empty body)
 to a User-Agent that does not begin `Mozilla/5.0`, and to one that nests
 parentheses, so the search alone is sent as
-`Mozilla/5.0 (compatible; mcp-servers/0.1; +<AI4RA_MCP_CONTACT>)`, the
+`Mozilla/5.0 (compatible; mcp-servers/0.1; +<MCP_SERVERS_CONTACT>)`, the
 convention for an identified robot, which still names this project and its
 contact; the statute pages take the plain agent string.
 
@@ -864,7 +864,7 @@ Code (IDAPA) is published only as PDFs and is not here.
 
 GovInfo, https://api.govinfo.gov/, the Government Publishing Office's
 federal documents; a free api.data.gov key, the person's own as a bearer
-token and forwarded as `X-Api-Key`, `AI4RA_MCP_GOVINFO_KEY` a deployment's
+token and forwarded as `X-Api-Key`, `MCP_SERVERS_GOVINFO_KEY` a deployment's
 fallback. The search is a `POST /search` in GovInfo's syntax: the server
 builds `collection:(PLAW BILLS ...)`, the words as given (a quoted phrase, OR,
 `title:(...)`), `congress:119` and `publishdate:range(from,to)` from its
@@ -889,7 +889,7 @@ servers' job. Offline tests run on answers captured in
 
 Congress.gov, https://api.congress.gov/v3/, the Library of Congress's
 legislative record; a free api.data.gov key (sign-up at api.congress.gov),
-forwarded as `X-Api-Key`, `AI4RA_MCP_CONGRESS_KEY` the fallback. A bill is
+forwarded as `X-Api-Key`, `MCP_SERVERS_CONGRESS_KEY` the fallback. A bill is
 addressed by Congress, type (hr, s, hjres, sjres, hconres, sconres, hres,
 sres) and number. `congress_bill` assembles one bill from its record, its
 latest CRS summary and its text versions (three calls): title, sponsors,
@@ -926,14 +926,14 @@ mutual TLS, the contract Grants.gov publishes as a WSDL and form XSDs (vendored
 under `servers/s2s/contract/`, copied from
 [AI4RA/grants-gov-s2s-mock](https://github.com/AI4RA/grants-gov-s2s-mock)).
 Grants.gov runs it at `trainingws.grants.gov` and `ws07.grants.gov`; every tool
-takes an `endpoint`, and the deployment's default (`AI4RA_MCP_S2S_ENDPOINT`) is
+takes an `endpoint`, and the deployment's default (`MCP_SERVERS_S2S_ENDPOINT`) is
 the mock on the compose network, so the same tools reach all three and the
 switch to the real service is a URL and a certificate, not code. The
 credential is the person's: their client certificate and private key as the
 bearer token, base64url of `{"cert": PEM, "key": PEM, "ca": PEM?}` (printed by
-`python -m ai4ra_mcp.servers.s2s.credentials cert.pem key.pem`), held for the
+`python -m mcp_servers.servers.s2s.credentials cert.pem key.pem`), held for the
 request only; the key never appears in a tool argument. A deployment may hold
-a fallback pair in `AI4RA_MCP_S2S_CERT_FILE` and `AI4RA_MCP_S2S_KEY_FILE`.
+a fallback pair in `MCP_SERVERS_S2S_CERT_FILE` and `MCP_SERVERS_S2S_KEY_FILE`.
 
 `s2s_check` proves the connection (the WSDL, then a package lookup) and names
 which of the error classes a failure is: configuration, certificate,
@@ -948,7 +948,7 @@ opportunity number, CFDA, competition id or package id, with each package's
 forms read from its package schema. `s2s_validate_package` checks a
 GrantApplication offline against the form schemas and lists the attachments it
 references. `s2s_submit` (writes on only; production only with
-`AI4RA_MCP_S2S_PRODUCTION=1`) validates the package, fetches each attachment
+`MCP_SERVERS_S2S_PRODUCTION=1`) validates the package, fetches each attachment
 from a public URL, checks its SHA-1 against the form's HashValue, sends
 SubmitApplication as MTOM and returns the tracking number; it requires
 `confirm_environment` to equal the endpoint's environment name.
@@ -1069,7 +1069,7 @@ captured in `tests/fixtures/nihdates/`.
 ### usda
 
 The terms and conditions a USDA or APHIS award is under, from the official
-PDFs stored in `ai4ra_mcp/servers/usda/data/` and never read at request
+PDFs stored in `mcp_servers/servers/usda/data/` and never read at request
 time; no key (#62). Eight documents, saved 2026-10-27:
 
 - the USDA General Terms and Conditions effective 2025-12-31, in its two
@@ -1104,7 +1104,7 @@ Federal Awards PDF after publishing it with the effective date
 unchanged, so a version is told apart by checksum), and, for a deviation,
 the section numbers its text names, found by pattern. A `stale_since`
 date marks a copy that a newer version may have replaced; every answer
-from it says so. Run `python -m ai4ra_mcp.servers.usda.convert ID` (or
+from it says so. Run `python -m mcp_servers.servers.usda.convert ID` (or
 `--all`) after saving a PDF to `data/pdf/<id>.pdf` and writing its
 manifest entry; it needs poppler's `pdftohtml` and `pdfinfo`.
 
@@ -1124,7 +1124,7 @@ document is named by its id or a deviation number (`2026-USDA-0002-F`).
 Every result that carries text gives the publisher's PDF with a `#page=`
 anchor, the section, the PDF pages and the date saved, and `copy`, a
 download of the stored PDF exactly as saved from this repository on
-GitHub (`.../raw/main/ai4ra_mcp/servers/usda/data/pdf/<id>.pdf`): USDA has
+GitHub (`.../raw/main/mcp_servers/servers/usda/data/pdf/<id>.pdf`): USDA has
 replaced a PDF at the same address without changing its date, so the
 copy is the version the answers quote, and its sha256 is in
 `usda_terms_documents`. The process does not serve the files itself,
@@ -1137,7 +1137,7 @@ from the publisher in a browser and commits it to `data/pdf/`, over the
 old file when the address is the same, or under a new name with a
 manifest entry written for it. A push that changes a PDF (or the
 manifest) runs `.github/workflows/usda-process.yml`, which runs
-`process.py` (`python -m ai4ra_mcp.servers.usda.process`): every PDF whose
+`process.py` (`python -m mcp_servers.servers.usda.process`): every PDF whose
 sha256 no longer matches its manifest entry is converted again, and one
 that passes the word check gets new sections, its entry refilled
 (checksum, PDF dates, pages, sections, the sections a deviation names) and
@@ -1276,7 +1276,7 @@ synonym to confirm, never searched on the model's own initiative.
 The Federal Audit Clearinghouse, https://api.fac.gov, a PostgREST API over
 the public single-audit data. A free api.data.gov key, the person's own,
 sent by the client as a bearer token and forwarded as `X-Api-Key`;
-`AI4RA_MCP_FAC_KEY` is a deployment's fallback. Audits by auditee name, UEI
+`MCP_SERVERS_FAC_KEY` is a deployment's fallback. Audits by auditee name, UEI
 or EIN, newest first, with the auditor, opinion, the flags a risk assessment
 reads (going concern, material weakness, material noncompliance, low-risk
 auditee) and total federal expenditure; the findings of one report with
@@ -1292,7 +1292,7 @@ List, Denied Persons, Unverified, Military End User), Treasury (SDN, SSI, FSE,
 CMIC, NS-MBS, PLC, Capta) and State (ITAR debarred, nonproliferation),
 refreshed hourly. A free subscription key from developer.trade.gov, sent as
 the `subscription-key` header; the person's own as a bearer token, or
-`AI4RA_MCP_CSL_KEY` as a deployment's fallback. `csl_search` screens a name,
+`MCP_SERVERS_CSL_KEY` as a deployment's fallback. `csl_search` screens a name,
 fuzzy by default, narrowed by list codes, countries or type (Individual,
 Entity, Vessel, Aircraft), 50 a page by offset; each hit carries its list
 code, programs, addresses, ids, dates, license terms and the source's own
@@ -1402,7 +1402,7 @@ successor in its relationships.
 The College Scorecard, https://api.data.gov/ed/collegescorecard/v1/schools,
 the Department of Education's institution data from IPEDS and federal aid
 records; a free api.data.gov key forwarded as `X-Api-Key`,
-`AI4RA_MCP_SCORECARD_KEY` the fallback. One record per institution (IPEDS
+`MCP_SERVERS_SCORECARD_KEY` the fallback. One record per institution (IPEDS
 unit id), filtered by name (contains), state, city, control and predominant
 degree, with the fields named on the call. `scorecard_search` lists
 institutions (id, name, place, control, degree levels, Carnegie basic code,
@@ -1426,7 +1426,7 @@ record and an Idaho search captured in `tests/fixtures/scorecard/`.
 GSA per diem rates, https://api.gsa.gov/travel/perdiem/v2/, the lodging and
 M&IE ceilings for travel within the continental US. A free api.data.gov key,
 the person's own, sent by the client as a bearer token and forwarded as the
-`api_key` query parameter; `AI4RA_MCP_PERDIEM_KEY` is a deployment's
+`api_key` query parameter; `MCP_SERVERS_PERDIEM_KEY` is a deployment's
 fallback. Rates for a city and state, a whole state (every listed location
 plus the standard rate) or a zip, for a federal fiscal year: lodging per
 night by month with its low and high, M&IE per day, and a standard-rate
@@ -1443,7 +1443,7 @@ The Bureau of Labor Statistics Public Data API, https://api.bls.gov/publicAPI/,
 the CPI and ECI series an escalation rate rests on. No key is needed: v1
 allows 25 queries a day per IP, shared by everyone on the server, 10 years
 and 25 series a query. A free registration key, sent as a bearer token (or
-`AI4RA_MCP_BLS_KEY`) and forwarded as `registrationkey` in the POST body,
+`MCP_SERVERS_BLS_KEY`) and forwarded as `registrationkey` in the POST body,
 moves the server to v2 with 500 a day, 20 years, 50 series and series
 titles; the index says which is in use. `bls_series` takes ids and a span of
 years and returns each series' points newest first (year, period, value,
@@ -1544,7 +1544,7 @@ Wolfram|Alpha, two of its APIs over one AppID: the LLM API,
 https://developer.wolframalpha.com/ (a free non-commercial account allows
 2,000 calls a month, paid tiers above), sent by the client as a bearer token
 and forwarded as `Authorization: Bearer <AppID>`, the form the LLM API
-documents, never in the URL; `AI4RA_MCP_WOLFRAM_KEY` is a deployment's
+documents, never in the URL; `MCP_SERVERS_WOLFRAM_KEY` is a deployment's
 fallback. `wolfram_ask(input, maxchars, units, assumption)` is the LLM API's
 plain text whole, with the query, Wolfram's input interpretation, the result,
 the other sections under their own headings and the link to the website's
@@ -1576,7 +1576,7 @@ its API by a daily budget rather than a rate: a call with no key shares
 $0.10 a day with everyone on the caller's network address, and a free key
 of the person's own (https://openalex.org/settings/api) has its own $1 a
 day, a few thousand searches. The key is optional here, the person's own as
-a bearer token or `AI4RA_MCP_OPENALEX_KEY`, sent as `api_key` and added
+a bearer token or `MCP_SERVERS_OPENALEX_KEY`, sent as `api_key` and added
 after the cache key is made, so no key reaches the cache or a log; a
 `mailto` rides on every call as the contact OpenAlex asks for, and the index
 reports whether a key is on the request and what a call costs. Works newest
@@ -1609,7 +1609,7 @@ https://eutils.ncbi.nlm.nih.gov/entrez/eutils/) and the PMC ID converter
 (https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/). No key is
 needed: NCBI allows 3 requests a second to everyone without one, and an
 optional NCBI key (the person's own as a bearer token, or
-`AI4RA_MCP_PUBMED_KEY`) is sent as `api_key` for 10. `pubmed_search` takes a
+`MCP_SERVERS_PUBMED_KEY`) is sent as `api_key` for 10. `pubmed_search` takes a
 PubMed query with its fields (`AI135270[Grant Number]`,
 `University of Idaho[Affiliation]`, `Smith J[Author]`) and an optional
 publication date range, and returns each paper's citation, PMID, DOI, PMCID
@@ -1627,7 +1627,7 @@ at all, not that the work was unfunded); PMIDs the response does not carry
 come back as `not_found`. `pmc_id_convert` takes up to 200 PMIDs, PMCIDs
 and DOIs in any mix, converts among them (one idconv call per id type, since
 the API takes one type a call) and says which have no PMCID. Every call
-carries `tool=mcp-servers` and, when `AI4RA_MCP_CONTACT` is an email address,
+carries `tool=mcp-servers` and, when `MCP_SERVERS_CONTACT` is an email address,
 `email=` that address (idconv rejects a URL there). Searches are cached an
 hour, summaries, records and conversions a day. The index tells the model that NIH
 public access (NOT-OD-25-047, effective July 1 2025) needs a PMCID for every
@@ -2349,13 +2349,13 @@ captured 2026-10-19 in `tests/fixtures/library/`.
 ### lakehouse
 
 The University of Idaho data lakehouse through Marina, its query and file
-API at `http://nlayman.nkn.uidaho.edu:7010` (`AI4RA_MCP_LAKEHOUSE_URL`),
+API at `http://nlayman.nkn.uidaho.edu:7010` (`MCP_SERVERS_LAKEHOUSE_URL`),
 reachable on campus, which is why this process reads it and a browser never
 does. Every request needs an OAuth 2.0 bearer from `/auth/token`, minted with
 HTTP Basic from a client id and that client's shared secret. The secret is
 the key a person pastes into the pane, sent as the bearer on the MCP call,
 exchanged here for a Marina token that is kept in memory until it expires
-and never logged; `AI4RA_MCP_LAKEHOUSE_SECRET` is a deployment's fallback. It
+and never logged; `MCP_SERVERS_LAKEHOUSE_SECRET` is a deployment's fallback. It
 is one client's secret, not a personal key, so its rate limits (100 requests
 a minute, 1,000 an hour) are shared by everyone who uses it.
 
@@ -2373,13 +2373,13 @@ as, and so does every catalog answer.
 
 Marina authorizes a client for streams, and a secret belongs to one client,
 so each client is its own server here: its own path, its own fold in the
-pane, its own key. `AI4RA_MCP_LAKEHOUSE_CLIENTS` lists the client ids to
+pane, its own key. `MCP_SERVERS_LAKEHOUSE_CLIENTS` lists the client ids to
 mount, comma separated (default `mr-365`); the first is mounted at
 `lakehouse`, the rest at `lakehouse-<id>` (the id lower-cased, runs of other
-characters as one hyphen), with `AI4RA_MCP_LAKEHOUSE_SECRET_<ID>` (the id
+characters as one hyphen), with `MCP_SERVERS_LAKEHOUSE_SECRET_<ID>` (the id
 upper-cased, runs of other characters as one underscore) as each one's
 fallback. Today one client is configured, `mr-365`, whose streams the tools
-discover (`personnel` is one). A different Marina is `AI4RA_MCP_LAKEHOUSE_URL`
+discover (`personnel` is one). A different Marina is `MCP_SERVERS_LAKEHOUSE_URL`
 in the VM's `.env`; all instances share the same tools and the same skills
 folder.
 
@@ -2448,7 +2448,7 @@ answers page by page through `nextUri`. Two tools sit on it:
   `PREPARE` are refused before sending, and a `SELECT` without a `LIMIT` is
   wrapped in one (never a statement on a `_` table, which the gateway
   evaluates). Rows are capped at 500 and 30,000 characters; a statement that
-  passes the cap or `AI4RA_MCP_LAKEHOUSE_SQL_TIMEOUT_S` (60 seconds) is
+  passes the cap or `MCP_SERVERS_LAKEHOUSE_SQL_TIMEOUT_S` (60 seconds) is
   cancelled with `DELETE`; each HTTP exchange with the gateway is allowed that
   budget too, since Marina may run the whole statement before its first
   answer. Marina's refusals come back word for word: they are written for a
@@ -2657,24 +2657,24 @@ no keys.
 
 | Variable | What it sets | Default |
 |---|---|---|
-| `AI4RA_MCP_HOST`, `AI4RA_MCP_PORT` | The listening address | `127.0.0.1`, `8000` |
-| `AI4RA_MCP_CONTACT` | The contact in the `User-Agent` and the `mailto` that OpenAlex, Crossref and NCBI ask for. Set it to an email address: a URL earns no polite pool and idconv rejects it | the repository URL |
-| `AI4RA_MCP_HOSTS` | Comma-separated public hostnames to allow, which turns the SDK's DNS-rebinding protection on. Off by default, since a reverse proxy in front sets the Host header to the public name | unset |
-| `AI4RA_MCP_SEARXNG_URL` | The SearXNG that answers `web_search` | `http://127.0.0.1:8080` |
-| `AI4RA_MCP_SEARCH_BLOCK` | More comma-separated words or domain fragments for the `web_search` blocklist | unset |
-| `AI4RA_MCP_SAM_KEY`, `AI4RA_MCP_FAC_KEY`, `AI4RA_MCP_REGULATIONS_KEY`, `AI4RA_MCP_PERDIEM_KEY`, `AI4RA_MCP_CSL_KEY`, `AI4RA_MCP_GOVINFO_KEY`, `AI4RA_MCP_CONGRESS_KEY`, `AI4RA_MCP_SCORECARD_KEY` | Fallback keys for the required-key servers, used only for a request that sends no bearer token (see [Keys](#keys)) | unset |
-| `AI4RA_MCP_BLS_KEY`, `AI4RA_MCP_PUBMED_KEY`, `AI4RA_MCP_OPENALEX_KEY` | Fallback keys for the optional-key servers, likewise | unset |
-| `AI4RA_MCP_LAKEHOUSE_URL` | The Marina the lakehouse servers read | `http://nlayman.nkn.uidaho.edu:7010` |
-| `AI4RA_MCP_LAKEHOUSE_CLIENTS` | The lakehouse client ids to mount, comma separated; the first at `/lakehouse`, the rest at `/lakehouse-<id>` | `mr-365` |
-| `AI4RA_MCP_LAKEHOUSE_SECRET`, `AI4RA_MCP_LAKEHOUSE_SECRET_<ID>` | Fallback shared secrets, the first client's and each other client's | unset |
-| `AI4RA_MCP_LAKEHOUSE_SQL_TIMEOUT_S` | Seconds a `lakehouse_sql` statement may run before it is cancelled | `60` |
-| `AI4RA_MCP_S2S_ENDPOINT` | The s2s server's default endpoint, used when a call passes none. The compose file sets it to the mock's mutual-TLS port on the compose network | unset: every call must pass one |
-| `AI4RA_MCP_S2S_CA_FILE` | The CA that signs the default endpoint's server certificate (the mock's `ca.crt`); other endpoints use the system trust store or the bundle's own `ca` | unset |
-| `AI4RA_MCP_S2S_CERT_FILE`, `AI4RA_MCP_S2S_KEY_FILE` | Fallback client certificate and key for a request that sends no bearer bundle; the compose file points them at a mock-minted pair | unset |
-| `AI4RA_MCP_S2S_WRITES` | `1` registers `s2s_submit`; the compose file and the systemd units set it | unset: read only |
-| `AI4RA_MCP_CLICKUP_WRITES` | `1` registers the `clickup` server's write tools (`clickup_task_create`, `clickup_task_update`, `clickup_task_comment`, `clickup_task_attach`, `clickup_task_field_set`) and `clickup_index` reports `writes` true; the compose file and the systemd units set it | unset: read only |
-| `AI4RA_MCP_S2S_PRODUCTION` | `1` lets `s2s_submit` reach `ws07.grants.gov`; otherwise production is refused | unset |
-| `AI4RA_MCP_LOG_HEADERS` | `1` logs one line per request: method, path, whether an `Authorization` header arrived and was accepted and why not, its fields (form, length, scheme, separator code points, token length, padding) with the credential redacted, the header names, never a credential (see [What a request without a key gets](#what-a-request-without-a-key-gets)); the compose file passes it through from `.env` | unset: nothing logged |
+| `MCP_SERVERS_HOST`, `MCP_SERVERS_PORT` | The listening address | `127.0.0.1`, `8000` |
+| `MCP_SERVERS_CONTACT` | The contact in the `User-Agent` and the `mailto` that OpenAlex, Crossref and NCBI ask for. Set it to an email address: a URL earns no polite pool and idconv rejects it | the repository URL |
+| `MCP_SERVERS_HOSTS` | Comma-separated public hostnames to allow, which turns the SDK's DNS-rebinding protection on. Off by default, since a reverse proxy in front sets the Host header to the public name | unset |
+| `MCP_SERVERS_SEARXNG_URL` | The SearXNG that answers `web_search` | `http://127.0.0.1:8080` |
+| `MCP_SERVERS_SEARCH_BLOCK` | More comma-separated words or domain fragments for the `web_search` blocklist | unset |
+| `MCP_SERVERS_SAM_KEY`, `MCP_SERVERS_FAC_KEY`, `MCP_SERVERS_REGULATIONS_KEY`, `MCP_SERVERS_PERDIEM_KEY`, `MCP_SERVERS_CSL_KEY`, `MCP_SERVERS_GOVINFO_KEY`, `MCP_SERVERS_CONGRESS_KEY`, `MCP_SERVERS_SCORECARD_KEY` | Fallback keys for the required-key servers, used only for a request that sends no bearer token (see [Keys](#keys)) | unset |
+| `MCP_SERVERS_BLS_KEY`, `MCP_SERVERS_PUBMED_KEY`, `MCP_SERVERS_OPENALEX_KEY` | Fallback keys for the optional-key servers, likewise | unset |
+| `MCP_SERVERS_LAKEHOUSE_URL` | The Marina the lakehouse servers read | `http://nlayman.nkn.uidaho.edu:7010` |
+| `MCP_SERVERS_LAKEHOUSE_CLIENTS` | The lakehouse client ids to mount, comma separated; the first at `/lakehouse`, the rest at `/lakehouse-<id>` | `mr-365` |
+| `MCP_SERVERS_LAKEHOUSE_SECRET`, `MCP_SERVERS_LAKEHOUSE_SECRET_<ID>` | Fallback shared secrets, the first client's and each other client's | unset |
+| `MCP_SERVERS_LAKEHOUSE_SQL_TIMEOUT_S` | Seconds a `lakehouse_sql` statement may run before it is cancelled | `60` |
+| `MCP_SERVERS_S2S_ENDPOINT` | The s2s server's default endpoint, used when a call passes none. The compose file sets it to the mock's mutual-TLS port on the compose network | unset: every call must pass one |
+| `MCP_SERVERS_S2S_CA_FILE` | The CA that signs the default endpoint's server certificate (the mock's `ca.crt`); other endpoints use the system trust store or the bundle's own `ca` | unset |
+| `MCP_SERVERS_S2S_CERT_FILE`, `MCP_SERVERS_S2S_KEY_FILE` | Fallback client certificate and key for a request that sends no bearer bundle; the compose file points them at a mock-minted pair | unset |
+| `MCP_SERVERS_S2S_WRITES` | `1` registers `s2s_submit`; the compose file and the systemd units set it | unset: read only |
+| `MCP_SERVERS_CLICKUP_WRITES` | `1` registers the `clickup` server's write tools (`clickup_task_create`, `clickup_task_update`, `clickup_task_comment`, `clickup_task_attach`, `clickup_task_field_set`) and `clickup_index` reports `writes` true; the compose file and the systemd units set it | unset: read only |
+| `MCP_SERVERS_S2S_PRODUCTION` | `1` lets `s2s_submit` reach `ws07.grants.gov`; otherwise production is refused | unset |
+| `MCP_SERVERS_LOG_HEADERS` | `1` logs one line per request: method, path, whether an `Authorization` header arrived and was accepted and why not, its fields (form, length, scheme, separator code points, token length, padding) with the credential redacted, the header names, never a credential (see [What a request without a key gets](#what-a-request-without-a-key-gets)); the compose file passes it through from `.env` | unset: nothing logged |
 | `SEARXNG_SECRET` | SearXNG's own secret, read by the compose file from the environment or a `.env` file beside it | a placeholder that should be changed |
 
 ## Hosting
@@ -2720,7 +2720,7 @@ mounts that folder read-only for the CA and its fallback client pair. Set
 `S2S_MOCK_PUBLIC_URL` in the `.env` to the public base
 (`https://<host>/s2s-mock`) so the WSDL it hands out points back at itself.
 Its control API has no auth and is limited to campus addresses by a Caddy
-matcher. It is retired, and its blocks and the `AI4RA_MCP_S2S_*` defaults
+matcher. It is retired, and its blocks and the `MCP_SERVERS_S2S_*` defaults
 repointed at training, the day the university's real certificate works
 against training.grants.gov.
 
@@ -2830,7 +2830,7 @@ plan it is the organization's, shared by everyone who connects.
   diem); SAM.gov and PubMed want it in the URL, so the filter is what
   keeps it out of the log. Decided 2026-09-30, after the per diem key was
   found in the demo host's container log. The line per request that
-  `AI4RA_MCP_LOG_HEADERS` turns on (under *What a request without a key
+  `MCP_SERVERS_LOG_HEADERS` turns on (under *What a request without a key
   gets*) carries header names and the Authorization header's fields with
   every word that is not a scheme word replaced by its length, since any
   such word may be the key; no credential reaches the line whatever a
@@ -2870,7 +2870,7 @@ plan it is the organization's, shared by everyone who connects.
 ## Layout
 
 ```
-ai4ra_mcp/
+mcp_servers/
   app.py                      mounts /<server>/mcp and /<server>/skills/ for each; GET / is the index;
                               the bearer-token middleware; the picker metadata (label, description, key hint)
   common/
@@ -2903,7 +2903,7 @@ tests/                        offline, one file per server plus the app
 
 ### Adding a server
 
-A folder under `ai4ra_mcp/servers/<name>/` with a `server.py` that builds one
+A folder under `mcp_servers/servers/<name>/` with a `server.py` that builds one
 `MCPServer` named `<name>` with an `instructions` sentence, registers its
 tools with read-only annotations (an `<upstream>_index` tool first), and ends
 by calling `register_prompts` on its `skills/` folder (a `catalog.json` with
@@ -2931,7 +2931,7 @@ version in the front matter and the catalog together.
 
 ## Status
 
-2026-10-15: `directory`, a server over the University of Idaho campus directory at directory.uidaho.edu, the employees the university publishes: people by last name, first name, email or department, one person's details, the department list; employees only, no key, read through the directory's advanced search form; built without reading, keeping or returning the internal identifier (Banner's PIDM) the page carries in its popup attributes, detail links and autocomplete, which was reported to the university the same day, so a fix leaves the server untouched. The same day, keys: a client's `Authorization` header can be logged as its fields with the credential redacted, behind the one switch `AI4RA_MCP_LOG_HEADERS=1`, after Claude.ai's request-header field was found to drop a typed space (the key arrived glued to `Bearer`); the README's Claude.ai steps say to type two spaces. The same day: a list says what it holds (#43): `classes_terms` returns every term, with `total` and no `max`, and the same whole list resolves a term a person names for every other tool, since the newest ten by default had a model report the schedule began at Fall 2024 and a term older than ten fail to resolve by name; `fac_audits_search` takes `offset` and says `next_offset` when more audits exist, the one other list that cut silently. The convention everywhere else stood: `returned`, `total` when the upstream states one, and a next pointer only when more exists. 2026-10-14: the two GitHub skills move from `general` to a `github` server of their own with no tools beyond `github_guide`, whose index entry carries `institution: "GitHub"` so a client folds it with GitHub's own MCP server (the pane's proxy fold takes the same value: mindrouter-365 #77) and the skills stand beside the tools they call; `institution` widened from an institution's own knowledge to the source a server is about, when it is one organisation's own; the `uidaho` server's label is "UI guidance", since inside a University of Idaho fold the server is the guidance one. The same day: `institution` on each server's index entry, the institution whose own knowledge the server needs: "University of Idaho" on `uidaho`, `classes` and every lakehouse server, null on the rest by definition, so a client can gather one institution's servers; never a label for servers that share a job (#38; the pane side is mindrouter-365 #74). The same day: executive orders first-class on `fedreg` (#39): `federal_register_search` takes `presidential_type`, `president`, `signing_from` and `signing_to`, a presidential document's row and record carry its number, signer, signing date, citation, disposition line and plain-text link, and `federal_register_executive_order` finds one order by number (a full-text search for the number among executive orders, checked against each result's number, since the API has no condition on it), with the Register's disposition line passed through as written. The same day: `given` on each server's index entry, a sibling of `tools`: for each tool whose arguments name a thing the server holds, which arguments those are and which tool on the same server lists their values (`classes_section`: `term` from `classes_terms`, `crn` from `classes_search`), so a client can hold a call whose identifier the conversation never gave (mindrouter-365 #72, where a model invented a CRN for a third section; #40). The first wave is the class schedule's terms and CRNs; the same shape on the same day for ClickUp's workspace, space, list and task ids, the record ids on NIH, NSF, USAspending, SAM.gov, FAC, ROR, grants.gov, the Federal Register, Regulations.gov and Nonprofit Explorer, the scholarly servers' identifiers, BLS series ids, Idaho's policy numbers and the lakehouse's streams, tables and file hashes; subject codes and CFR citations left out as inference a person expects. The same day: `classes`, a server over the registrar's public class schedule and course catalog (Browse Classes and Browse Course Catalog in Banner): terms, sections by term, subject, course number or instructor, one section in full (its twelve panels: description, details, meetings, prerequisites, corequisites, restrictions, cross-listed and linked sections, attributes, fees, the Day One Access link, enrollment), courses by subject, number or keyword, and one course's catalog record; no key, every tool a read, each call its own Banner session since the instructor ids are the session's and the form holds the last search; course materials wait on a feed from the bookstore (#36). It answers the pane's "can you help with my course" with one search by the person's name for the current term. 2026-10-07: a client can read what this server is from the server: the index carries one paragraph for the whole, with the search first as a SearXNG metasearch and not a single provider's, and `README.md` is served at the root as `text/markdown`; the `general` server's instructions say the same (#33; the per-server about pages and an `about` entry on the guide tools were dropped, since every server's `instructions` and `<server>_index` tool are already its account). The same day: `feature-prd-interview` 0.1.0 on `uidaho`, converted from a `.skill` package written for claude.ai, with every fact in `openera-feature-guide` 0.1.0 and its ClickUp work through three additions to `clickup` (a `tags` filter on the search, `clickup_list_fields`, `clickup_task_field_set`) (#32); `lakehouse-answer` 0.4.0 (nothing invented, rows as rows, a head is a small query) and the server's trailing-LIMIT pattern in Trino's order, OFFSET then LIMIT. #31, the skills in Anthropic's `SKILL.md` shape, stands not decided: on its own the reformat is churn, and it pays off only together with a download that works in Claude, the two done together or not at all. 2026-10-05: from a review of the `Suggested Fix:` line, an Add names what the passage is to show and never says that it exists or was done, and gives the two other ways out in the same line (`Add …, check with <the sponsored programs office>, or Remove the sentence`), since a check knows only that the passage does not show it, not whether it exists or can be had (`cfr-check` 0.13.0, `policy-check` 0.13.0); the four lines of a finding, the label and the opening word are unchanged. 2026-10-02: nine more skills declare their short inputs as optional prompt arguments, eleven in all; a skill that takes a document or a record, and a guide, take none (#29). A sweep of all 35 skills for anything that names a client found three and fixed them (`code-change` 0.2.0 no longer signs a pull request "Opened from MindRouter 365" or reads from "the open message, document or selection"; `actions-check` 0.1.1; `uidaho-lookup` 0.5.2 drops its guard against writing into a workbook), and `tests/test_guides.py` now holds every prompt on every server to naming no client. For clients other than the pane (#28), the two checks declare their inputs as prompt arguments (`passage`, and `date` on `cfr-check`), their text no longer describes one client's limits on calls, and the `ecfr` server tells one story about the first call: a search, with the index as reference. 2026-10-01: a check surfaces candidate findings for a person to verify and does not rule, so a finding's first line is the one word `finding.` in place of `violates.` and `unclear.`, its last line is labelled `Suggested Fix:` in place of `Fix:` (#27; a client that reads the line by its label is updated first), and its source line is the quotation and its link with no label (#26; a client that read the source line by its label must be updated first, mindrouter-365 at `068ca71` or later); after the first whole-document run on 1,500-character passages (#25) the quoted clause must itself forbid, require or condition something, no finding rests on a fact the sentence does not state, the reading still owed before a report is one further round, a sentence that states a rate or its base is never listed as not checked once the rate document is read, and an offset sent for a text that came whole returns it whole with a note. Earlier the same day: a finding holds one sentence to the fetched rule and never to another sentence of the document, so the `Conflicts with:` line is out of the findings form (#24). A text with an outline comes back whole only up to 6,000 characters, a chapter's listing carries one sentence a policy, and the rate agreement comes without its general terms, since a step runs out of characters before it runs out of rounds. After the first whole-document run, an outline shows each part's size, an offset that is no heading's reads the part it falls in, and the checks name the read's arguments, never read a heading and the one above it, and list as not checked only a numbered sentence. After the next run (#23), with both steps light (14,505 and 23,283 characters), the checks number the sentences and work by the numbers, a part read returns its `pinpoint`, the Fix line has a form (Add, Change or Remove, ending at the change), a rate the page contradicts is a finding and never "not checked", and a not-checked line quotes its sentence. After the run that followed (#22) the size of a read is the server's alone (no `max_chars`; 12,000 for both sources), search hits are compact, and both checks keep the Fix line to what to change in the document and test each finding's clause against the sentence before reporting. After the first two-source run (#21) a long policy comes back as an outline of its sections and is read one section at a time, a policy question starts with a chapter's listing, and both checks quote the clause on the sentence's own subject and take no general principle as grounds for a finding. After the second run (#20) the checks label a source line with the server's name (`eCFR:`, `University of Idaho:`), search for every sentence that asserts something and fetch the section the search returned for it before calling it unchecked, name what was not checked by its own words only, and keep violates and unclear apart. After the first real run of `cfr-check` took 16 model calls for one passage (#19), a section up to 20,000 characters comes back whole, a part is read to its end by its offset alone, and both checks search once, read once and stop. The `uidaho` chapter index, each policy with what it covers in its own opening words (#18); `policy-check` on `uidaho`, the university's sibling of `cfr-check`; the findings contract both report in. `ecfr_search` limited to a title and part (#17); no date needed for the current text on any ecfr tool, the latest day read from the eCFR and not the clock, and the server's refusals readable by a client (#16 items 2, 4, 5, part of 8); `ecfr-research-admin` removed; a report-only `cfr-check` on `ecfr`, so a client keeps only the placement of findings. a long section returned as its outline, a part read by its offsets (#16 item 3). Open on #16: the index's size (6), compact search results (7). 2026-09-30: the server-and-client rule and the grid; log no keys; the Banner family removed; guides as catalogued components with a `<server>_guide` tool per server (the UDM guide, five proposal guides, the AI-tells guide, and the compliance-concerns vocabulary as draft 0.1, #15); once the pane served its own placement skills (mindrouter-365 #34 to #39), the ten it had been carrying here (Gantt, ask, remove-ai-tells, the five proposal sheets, udm-sheet, proposal-workbook) were removed and the rates skill became report-only, so no catalog here carries a client's fields. 2026-09-29: twenty-six servers; the `udm` server and the `udm-sheet` skill on `ai4ra` were added that day, offline-tested against a fixture in the published schema's shape and tried against the real schema. 2026-09-25: twenty-five servers. The eCFR and grants.gov code moved in from
+2026-10-15: `directory`, a server over the University of Idaho campus directory at directory.uidaho.edu, the employees the university publishes: people by last name, first name, email or department, one person's details, the department list; employees only, no key, read through the directory's advanced search form; built without reading, keeping or returning the internal identifier (Banner's PIDM) the page carries in its popup attributes, detail links and autocomplete, which was reported to the university the same day, so a fix leaves the server untouched. The same day, keys: a client's `Authorization` header can be logged as its fields with the credential redacted, behind the one switch `MCP_SERVERS_LOG_HEADERS=1`, after Claude.ai's request-header field was found to drop a typed space (the key arrived glued to `Bearer`); the README's Claude.ai steps say to type two spaces. The same day: a list says what it holds (#43): `classes_terms` returns every term, with `total` and no `max`, and the same whole list resolves a term a person names for every other tool, since the newest ten by default had a model report the schedule began at Fall 2024 and a term older than ten fail to resolve by name; `fac_audits_search` takes `offset` and says `next_offset` when more audits exist, the one other list that cut silently. The convention everywhere else stood: `returned`, `total` when the upstream states one, and a next pointer only when more exists. 2026-10-14: the two GitHub skills move from `general` to a `github` server of their own with no tools beyond `github_guide`, whose index entry carries `institution: "GitHub"` so a client folds it with GitHub's own MCP server (the pane's proxy fold takes the same value: mindrouter-365 #77) and the skills stand beside the tools they call; `institution` widened from an institution's own knowledge to the source a server is about, when it is one organisation's own; the `uidaho` server's label is "UI guidance", since inside a University of Idaho fold the server is the guidance one. The same day: `institution` on each server's index entry, the institution whose own knowledge the server needs: "University of Idaho" on `uidaho`, `classes` and every lakehouse server, null on the rest by definition, so a client can gather one institution's servers; never a label for servers that share a job (#38; the pane side is mindrouter-365 #74). The same day: executive orders first-class on `fedreg` (#39): `federal_register_search` takes `presidential_type`, `president`, `signing_from` and `signing_to`, a presidential document's row and record carry its number, signer, signing date, citation, disposition line and plain-text link, and `federal_register_executive_order` finds one order by number (a full-text search for the number among executive orders, checked against each result's number, since the API has no condition on it), with the Register's disposition line passed through as written. The same day: `given` on each server's index entry, a sibling of `tools`: for each tool whose arguments name a thing the server holds, which arguments those are and which tool on the same server lists their values (`classes_section`: `term` from `classes_terms`, `crn` from `classes_search`), so a client can hold a call whose identifier the conversation never gave (mindrouter-365 #72, where a model invented a CRN for a third section; #40). The first wave is the class schedule's terms and CRNs; the same shape on the same day for ClickUp's workspace, space, list and task ids, the record ids on NIH, NSF, USAspending, SAM.gov, FAC, ROR, grants.gov, the Federal Register, Regulations.gov and Nonprofit Explorer, the scholarly servers' identifiers, BLS series ids, Idaho's policy numbers and the lakehouse's streams, tables and file hashes; subject codes and CFR citations left out as inference a person expects. The same day: `classes`, a server over the registrar's public class schedule and course catalog (Browse Classes and Browse Course Catalog in Banner): terms, sections by term, subject, course number or instructor, one section in full (its twelve panels: description, details, meetings, prerequisites, corequisites, restrictions, cross-listed and linked sections, attributes, fees, the Day One Access link, enrollment), courses by subject, number or keyword, and one course's catalog record; no key, every tool a read, each call its own Banner session since the instructor ids are the session's and the form holds the last search; course materials wait on a feed from the bookstore (#36). It answers the pane's "can you help with my course" with one search by the person's name for the current term. 2026-10-07: a client can read what this server is from the server: the index carries one paragraph for the whole, with the search first as a SearXNG metasearch and not a single provider's, and `README.md` is served at the root as `text/markdown`; the `general` server's instructions say the same (#33; the per-server about pages and an `about` entry on the guide tools were dropped, since every server's `instructions` and `<server>_index` tool are already its account). The same day: `feature-prd-interview` 0.1.0 on `uidaho`, converted from a `.skill` package written for claude.ai, with every fact in `openera-feature-guide` 0.1.0 and its ClickUp work through three additions to `clickup` (a `tags` filter on the search, `clickup_list_fields`, `clickup_task_field_set`) (#32); `lakehouse-answer` 0.4.0 (nothing invented, rows as rows, a head is a small query) and the server's trailing-LIMIT pattern in Trino's order, OFFSET then LIMIT. #31, the skills in Anthropic's `SKILL.md` shape, stands not decided: on its own the reformat is churn, and it pays off only together with a download that works in Claude, the two done together or not at all. 2026-10-05: from a review of the `Suggested Fix:` line, an Add names what the passage is to show and never says that it exists or was done, and gives the two other ways out in the same line (`Add …, check with <the sponsored programs office>, or Remove the sentence`), since a check knows only that the passage does not show it, not whether it exists or can be had (`cfr-check` 0.13.0, `policy-check` 0.13.0); the four lines of a finding, the label and the opening word are unchanged. 2026-10-02: nine more skills declare their short inputs as optional prompt arguments, eleven in all; a skill that takes a document or a record, and a guide, take none (#29). A sweep of all 35 skills for anything that names a client found three and fixed them (`code-change` 0.2.0 no longer signs a pull request "Opened from MindRouter 365" or reads from "the open message, document or selection"; `actions-check` 0.1.1; `uidaho-lookup` 0.5.2 drops its guard against writing into a workbook), and `tests/test_guides.py` now holds every prompt on every server to naming no client. For clients other than the pane (#28), the two checks declare their inputs as prompt arguments (`passage`, and `date` on `cfr-check`), their text no longer describes one client's limits on calls, and the `ecfr` server tells one story about the first call: a search, with the index as reference. 2026-10-01: a check surfaces candidate findings for a person to verify and does not rule, so a finding's first line is the one word `finding.` in place of `violates.` and `unclear.`, its last line is labelled `Suggested Fix:` in place of `Fix:` (#27; a client that reads the line by its label is updated first), and its source line is the quotation and its link with no label (#26; a client that read the source line by its label must be updated first, mindrouter-365 at `068ca71` or later); after the first whole-document run on 1,500-character passages (#25) the quoted clause must itself forbid, require or condition something, no finding rests on a fact the sentence does not state, the reading still owed before a report is one further round, a sentence that states a rate or its base is never listed as not checked once the rate document is read, and an offset sent for a text that came whole returns it whole with a note. Earlier the same day: a finding holds one sentence to the fetched rule and never to another sentence of the document, so the `Conflicts with:` line is out of the findings form (#24). A text with an outline comes back whole only up to 6,000 characters, a chapter's listing carries one sentence a policy, and the rate agreement comes without its general terms, since a step runs out of characters before it runs out of rounds. After the first whole-document run, an outline shows each part's size, an offset that is no heading's reads the part it falls in, and the checks name the read's arguments, never read a heading and the one above it, and list as not checked only a numbered sentence. After the next run (#23), with both steps light (14,505 and 23,283 characters), the checks number the sentences and work by the numbers, a part read returns its `pinpoint`, the Fix line has a form (Add, Change or Remove, ending at the change), a rate the page contradicts is a finding and never "not checked", and a not-checked line quotes its sentence. After the run that followed (#22) the size of a read is the server's alone (no `max_chars`; 12,000 for both sources), search hits are compact, and both checks keep the Fix line to what to change in the document and test each finding's clause against the sentence before reporting. After the first two-source run (#21) a long policy comes back as an outline of its sections and is read one section at a time, a policy question starts with a chapter's listing, and both checks quote the clause on the sentence's own subject and take no general principle as grounds for a finding. After the second run (#20) the checks label a source line with the server's name (`eCFR:`, `University of Idaho:`), search for every sentence that asserts something and fetch the section the search returned for it before calling it unchecked, name what was not checked by its own words only, and keep violates and unclear apart. After the first real run of `cfr-check` took 16 model calls for one passage (#19), a section up to 20,000 characters comes back whole, a part is read to its end by its offset alone, and both checks search once, read once and stop. The `uidaho` chapter index, each policy with what it covers in its own opening words (#18); `policy-check` on `uidaho`, the university's sibling of `cfr-check`; the findings contract both report in. `ecfr_search` limited to a title and part (#17); no date needed for the current text on any ecfr tool, the latest day read from the eCFR and not the clock, and the server's refusals readable by a client (#16 items 2, 4, 5, part of 8); `ecfr-research-admin` removed; a report-only `cfr-check` on `ecfr`, so a client keeps only the placement of findings. a long section returned as its outline, a part read by its offsets (#16 item 3). Open on #16: the index's size (6), compact search results (7). 2026-09-30: the server-and-client rule and the grid; log no keys; the Banner family removed; guides as catalogued components with a `<server>_guide` tool per server (the UDM guide, five proposal guides, the AI-tells guide, and the compliance-concerns vocabulary as draft 0.1, #15); once the pane served its own placement skills (mindrouter-365 #34 to #39), the ten it had been carrying here (Gantt, ask, remove-ai-tells, the five proposal sheets, udm-sheet, proposal-workbook) were removed and the rates skill became report-only, so no catalog here carries a client's fields. 2026-09-29: twenty-six servers; the `udm` server and the `udm-sheet` skill on `ai4ra` were added that day, offline-tested against a fixture in the published schema's shape and tried against the real schema. 2026-09-25: twenty-five servers. The eCFR and grants.gov code moved in from
 mcp-ecfr on 2026-09-22 with the Office add-in's skills, and the NIH, NSF,
 SAM.gov, USAspending and Federal Audit Clearinghouse servers were verified
 against the live APIs that day (SAM.gov and FAC with a person's own key).

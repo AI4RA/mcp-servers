@@ -2,7 +2,7 @@
 is listed as unread; the opening paragraph passes over a contents list and a bare heading; a long policy as an
 outline of its sections, one section read by its offset."""
 
-from ai4ra_mcp.servers.uidaho import server as uidaho
+from mcp_servers.servers.uidaho import server as uidaho
 
 LANDING = "Policies\n\nAPM\n\n#### APM\n\nChapter 01: Legal Affairs\n\nChapter 45: Research Office\n"
 CHAPTER = ("# Chapter 45: Research Office\n\n## Chapter Index\n\n45.01 - Animal Care and Use\n\n45.06 - Allowable and Unallowable Sponsored Project Expenditures\n\n"
@@ -130,7 +130,7 @@ def test_the_first_call_is_a_chapter_listing_wherever_the_server_says_what_to_do
 
 
 async def test_a_policy_of_middling_length_is_an_outline_when_it_has_sections_and_whole_when_it_has_none(monkeypatch):
-    from ai4ra_mcp.common import text
+    from mcp_servers.common import text
     assert (text.WHOLE_CHARS, text.PAGE_CHARS) == (6000, 12000)
     sections = "\n\n".join([f"A. Purpose. {FILL}", "D. Procedure."] + [f"D-{n}. Item {n}. {FILL}" for n in range(1, 12)])   # about 8,000 characters
     _policy(monkeypatch, sections)

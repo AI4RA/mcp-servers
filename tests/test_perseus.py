@@ -6,7 +6,7 @@ each record, the passage with another version, the search hits, the refusals."""
 import json
 from pathlib import Path
 
-from ai4ra_mcp.servers.perseus import server as p
+from mcp_servers.servers.perseus import server as p
 
 FIX = Path(__file__).parent / "fixtures" / "perseus"
 J = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in FIX.glob("*.json")}

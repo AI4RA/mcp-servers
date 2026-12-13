@@ -6,12 +6,12 @@ from pathlib import Path
 import pytest
 from starlette.testclient import TestClient
 
-from ai4ra_mcp.app import SERVERS, UNLISTED, build_app
-from ai4ra_mcp.common.given import given_of
-from ai4ra_mcp.common.skills import load_catalog
-from ai4ra_mcp.servers.lakehouse import server as lakehouse
-from ai4ra_mcp.servers.s2s import server as s2s
-from ai4ra_mcp.servers.uidaho import server as uidaho
+from mcp_servers.app import SERVERS, UNLISTED, build_app
+from mcp_servers.common.given import given_of
+from mcp_servers.common.skills import load_catalog
+from mcp_servers.servers.lakehouse import server as lakehouse
+from mcp_servers.servers.s2s import server as s2s
+from mcp_servers.servers.uidaho import server as uidaho
 
 EXPECTED_TOOLS = {
     "ecfr": {"ecfr_guide", "ecfr_regulatory_index", "ecfr_search", "ecfr_list_titles", "ecfr_list_agencies",
@@ -118,7 +118,7 @@ async def test_a_prompt_s_arguments_are_the_ones_its_catalog_entry_declares(name
     shows a prompt as a form asks for it; a value given follows the text under its name. Every argument is optional,
     so a prompt fetched with none is the skill's text as the guide tool and the static file serve it; a guide, which
     is reference a caller reads as data, takes none (#28, #29)."""
-    from ai4ra_mcp.common.skills import guide_get, prompt_arguments
+    from mcp_servers.common.skills import guide_get, prompt_arguments
     skills = Path(uidaho.__file__).parent.parent / name / "skills"
     listed = {p.name: p for p in await SERVERS[name].list_prompts()}
     for c in load_catalog(skills).get("components", []):

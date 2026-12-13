@@ -10,10 +10,10 @@ import httpx
 import pytest
 from lxml import etree
 
-from ai4ra_mcp.common import http as h
-from ai4ra_mcp.servers.s2s import credentials, soap
-from ai4ra_mcp.servers.s2s import server as s2s
-from ai4ra_mcp.servers.s2s.contract import NS_ACE, NS_GCE, NS_GRANT, check_element, validate_application
+from mcp_servers.common import http as h
+from mcp_servers.servers.s2s import credentials, soap
+from mcp_servers.servers.s2s import server as s2s
+from mcp_servers.servers.s2s.contract import NS_ACE, NS_GCE, NS_GRANT, check_element, validate_application
 
 CERT = "-----BEGIN CERTIFICATE-----\nMIIB\n-----END CERTIFICATE-----"
 KEY = "-----BEGIN PRIVATE KEY-----\nMIIE\n-----END PRIVATE KEY-----"

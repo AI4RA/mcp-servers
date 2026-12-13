@@ -1,5 +1,5 @@
 """Offline checks for the udm server: the schema served in portions from a fixture in the published file's
-UDM 3 shape (a local file named by AI4RA_MCP_UDM_SCHEMA_FILE), with the core, optional and implementation
+UDM 3 shape (a local file named by MCP_SERVERS_UDM_SCHEMA_FILE), with the core, optional and implementation
 tables in one list, the conventions and the modules' own text as sections, a file with no tables refused,
 and the conversion guide served as text. tests/test_udm_live.py reads the published file."""
 
@@ -7,8 +7,8 @@ import json
 
 import pytest
 
-from ai4ra_mcp.servers.udm import schema
-from ai4ra_mcp.servers.udm import server as udm
+from mcp_servers.servers.udm import schema
+from mcp_servers.servers.udm import server as udm
 
 FIXTURE = {
     "metadata": {"name": "UDM", "version": "3.0.0", "released": "2026-10-22", "spec_source": "vignettes/udm-system-of-record.md"},
@@ -107,7 +107,7 @@ async def test_tools_serve_the_schema_in_portions(fixture_file):
 
 
 async def test_guide_is_served_as_a_component(fixture_file):
-    from ai4ra_mcp.common.skills import guide_get, guide_list
+    from mcp_servers.common.skills import guide_get, guide_list
     assert [g["name"] for g in guide_list(udm.SKILLS_DIR)] == ["udm-conversion-guide"]
     g = guide_get(udm.SKILLS_DIR, "UDM conversion guide")
     assert g["version"] == "0.3.0" and g["category"] == "guide"

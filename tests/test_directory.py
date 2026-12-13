@@ -9,8 +9,8 @@ from pathlib import Path
 
 import pytest
 
-from ai4ra_mcp.servers.directory import directory
-from ai4ra_mcp.servers.directory import server as d
+from mcp_servers.servers.directory import directory
+from mcp_servers.servers.directory import server as d
 
 FIX = Path(__file__).parent / "fixtures" / "directory"
 PAGES = {name: (FIX / f"{name}.html").read_text(encoding="utf-8") for name in ("search_one", "search_many", "search_two", "search_none", "advanced")}

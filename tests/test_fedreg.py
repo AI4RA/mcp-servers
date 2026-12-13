@@ -1,6 +1,6 @@
 """fedreg: the Federal Register's shapes slimmed, the query a search sends (repeated keys as pairs), bad input."""
 
-from ai4ra_mcp.servers.fedreg import server as fr
+from mcp_servers.servers.fedreg import server as fr
 
 OMB = {"raw_name": "OFFICE OF MANAGEMENT AND BUDGET", "name": "Management and Budget Office", "id": 280,
        "url": "https://www.federalregister.gov/agencies/management-and-budget-office", "parent_id": None, "slug": "management-and-budget-office"}

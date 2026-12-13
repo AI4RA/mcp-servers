@@ -1,6 +1,6 @@
 """usaspending: the API's shapes slimmed to what a research administrator needs."""
 
-from ai4ra_mcp.servers.usaspending import server as u
+from mcp_servers.servers.usaspending import server as u
 
 PROFILE = {"name": "CANISIUS UNIVERSITY OF BUFFALO NEW YORK", "alternate_names": ["CANISIUS COLLEGE", "CANISIUS COLLEGE OF BUFFALO"], "uei": "JJWLQMLKBB85",
            "duns": "071486583", "recipient_level": "R", "parent_name": None, "parent_uei": None, "recipient_id": "0ed88279-4fcd-844b-d300-2cc124187429-R",

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from ai4ra_mcp.servers.re3data import server as r3
+from mcp_servers.servers.re3data import server as r3
 
 FIX = Path(__file__).parent / "fixtures" / "re3data"
 PAGES = {p.stem: p.read_text(encoding="utf-8") for p in FIX.glob("*.xml")}

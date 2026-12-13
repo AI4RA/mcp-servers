@@ -5,7 +5,7 @@ hits, a local record and a central one in full, an unknown record; the request e
 import json
 from pathlib import Path
 
-from ai4ra_mcp.servers.library import server as lib
+from mcp_servers.servers.library import server as lib
 
 FIX = Path(__file__).parent / "fixtures" / "library"
 F = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in FIX.glob("*.json")}

@@ -1,7 +1,7 @@
 """bls: the series shape slimmed newest first, the body sent to v1 without a key and v2 with one, the message list
 passed through, and the input checks."""
 
-from ai4ra_mcp.servers.bls import server as b
+from mcp_servers.servers.bls import server as b
 
 CPI = {"seriesID": "CUUR0000SA0", "data": [
     {"year": "2026", "period": "M08", "periodName": "August", "latest": "true", "value": "334.980", "footnotes": [{}]},
